@@ -169,12 +169,12 @@
         <p class="legenda" id="legenda"></p>
         <div class="registro">
           <div class="msgs" id="msgs" aria-live="polite"></div>
-          <div class="acoes"><button class="btn" type="submit" form="form-peca" id="registrar">Registrar peça</button><span class="ajuda" id="pendencia"></span></div>
+          <div class="acoes"><button class="btn" type="submit" form="form-peca" id="registrar">Salvar e baixar ↓</button><span class="ajuda" id="pendencia"></span></div>
           <p class="ajuda" id="plano-info"></p>
         <div class="feito" id="feito" hidden tabindex="-1">
-          <h2>Criou. <span id="feito-sub">Peça registrada.</span></h2>
+          <h2>Criou. <span id="feito-sub">Sua peça está pronta.</span></h2>
           <div class="codigo" id="codigo"></div>
-          <p class="ajuda" id="feito-ajuda">O código identifica esta versão da peça em "Minhas peças".</p>
+          <p class="ajuda" id="feito-ajuda">Ela também fica guardada em "Minhas peças" com este código.</p>
           <div id="baixar"></div>
           <div class="acoes"><button class="btn sec" type="button" id="editar">Editar esta peça</button><button class="link" type="button" id="nova">Começar outra peça</button></div>
         </div>
@@ -205,6 +205,7 @@
           </div>
           <div class="secao" data-sub="fonte">
             <h2>Fonte</h2>
+            <p class="fonte-atual" id="fonte-atual" aria-live="polite"></p>
             <div class="chips" id="pares" role="radiogroup" aria-label="Combinação de fontes"></div>
           </div>
           <div class="secao" data-sub="cor">

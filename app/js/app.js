@@ -15,7 +15,9 @@
   /* Segurança: os atalhos de teste (?teste=1 e ?plano=essencial) só existem no pré-lançamento.
      Quando o cadastro abrir, o plano passa a vir do servidor e a URL deixa de valer. */
   var MODO_TESTE = !CADASTRO_ABERTO;
-  var CADASTRADO = CADASTRO_ABERTO || (MODO_TESTE && Q0.get('teste') === '1');
+  /* Versão de teste: enquanto o cadastro não existe, o download grátis fica liberado com as regras do plano
+     gratuito (marca d'água discreta, 3 peças por dia, premium bloqueado). Quando o cadastro abrir, ele vem do servidor. */
+  var CADASTRADO = CADASTRO_ABERTO || MODO_TESTE;
   var PLANO = MODO_TESTE && Q0.get('plano') === 'essencial' ? 'essencial' : 'gratuito';
   var LIMITE_DIA = 3, EDICOES_LIVRES = 3;
   var LIBERADO = CADASTRADO && PLANO === 'essencial';
@@ -534,7 +536,7 @@
   var mudouMinis = adiar(desenharLayouts, 450);
   function fraseLayout() {
     var L = M.LAYOUTS[M.layout(est.layout)], f = $('#lay-frase'); if (!f) return;
-    f.innerHTML = '<b>' + esc(L.nome) + ':</b> ' + esc(L.frase || '') + (L.premium && PLANO === 'gratuito' ? ' <span class="opc">Premium: dá para ver a prévia; registrar e baixar é no plano Essencial.</span>' : '');
+    f.innerHTML = '<b>' + esc(L.nome) + ':</b> ' + esc(L.frase || '') + (L.premium && PLANO === 'gratuito' ? ' <span class="opc">Premium: dá para ver a prévia; salvar e baixar é no plano Essencial.</span>' : '');
   }
 
   function desenharPares() {
@@ -545,6 +547,12 @@
       return '<button type="button" class="chip" role="radio" data-p="' + k + '" aria-checked="' + (est.par === k) + '" title="' + p.titulo + ' + ' + p.texto + '" style="font-family:\'' + p.titulo + '\',sans-serif;font-weight:700">' + p.nome + '</button>';
     }).join('');
     $('#pares').innerHTML = html;
+    fonteEscolhida();
+  }
+  function fonteEscolhida() {
+    var d = $('#fonte-atual'); if (!d) return;
+    var m = marcaDa(est.layout, est.par, est.cor), p = est.par === 'auto' ? 'Automática (a do layout)' : est.par === 'marca' ? 'Da marca' : M.PARES[est.par] ? M.PARES[est.par].nome : '';
+    d.innerHTML = '<b>Em uso:</b> ' + esc(p) + ' · <span style="font-family:\'' + esc(m.fontes.titulo) + '\',sans-serif;font-weight:700">' + esc(m.fontes.titulo) + '</span> nos títulos e <span style="font-family:\'' + esc(m.fontes.texto) + '\',sans-serif">' + esc(m.fontes.texto) + '</span> nos textos';
   }
 
   var OPCOES = {
@@ -610,7 +618,7 @@
       var b = e.target.closest('[data-p]'); if (!b) return;
       est.par = b.dataset.p;
       $$('#pares [data-p]').forEach(function (x) { x.setAttribute('aria-checked', String(x === b)); });
-      mudou(); desenharLayouts();
+      fonteEscolhida(); mudou(); desenharLayouts();
     });
     $('#form-peca').addEventListener('submit', registrar);
     $('#editar').addEventListener('click', function () { $('#feito').hidden = true; var t = $('#f-titulo'); if (t) t.focus(); });
@@ -689,7 +697,7 @@
     v.avisos.forEach(function (a) { html += '<div class="msg aviso">' + esc(a.texto) + '</div>'; });
     if (bloqueadoPremium()) html = '<div class="msg premium"><b>Layout premium, disponível no plano Essencial.</b> Veja a prévia à vontade.</div>' + html;
     $('#msgs').innerHTML = html;
-    $('#pendencia').textContent = v.ok ? '' : (MO.limpar(est.dados.titulo) ? 'Resolva o que está em vermelho para registrar.' : 'Escreva o recado para registrar.');
+    $('#pendencia').textContent = v.ok ? '' : (MO.limpar(est.dados.titulo) ? 'Resolva o que está em vermelho para baixar.' : 'Escreva o recado para baixar.');
     return v;
   }
 
@@ -713,7 +721,7 @@
   function infoPlano() {
     var i = $('#plano-info'); if (!i) return;
     i.textContent = !CADASTRADO ? 'Criar e salvar é livre. Para baixar, você vai precisar do cadastro gratuito, que abre em breve.'
-      : PLANO === 'gratuito' ? 'Plano gratuito: ' + usoHoje() + ' de ' + LIMITE_DIA + ' peças hoje. Layouts premium no Essencial.' : 'Plano Essencial: sem limite no uso normal.';
+      : PLANO === 'gratuito' ? 'Grátis: ' + usoHoje() + ' de ' + LIMITE_DIA + ' peças hoje, em PNG com marca d’água discreta. Layouts premium no Essencial.' : 'Plano Essencial: sem limite no uso normal.';
   }
   function registrar(e) {
     e.preventDefault();
@@ -732,7 +740,7 @@
     try { localStorage.setItem(CHAVE_PECAS, JSON.stringify(lista.slice(0, 200))); } catch (err) { aviso('Sem espaço neste aparelho para guardar a peça. Apague peças antigas em "Minhas peças".'); return; }
     est.editando = codigo; versaoRegistrada = versao;
     $('#codigo').textContent = codigo;
-    $('#feito-sub').textContent = fo.kit ? 'Campanha registrada.' : 'Peça registrada.';
+    $('#feito-sub').textContent = fo.kit ? 'Sua campanha está pronta. Baixe cada peça:' : 'Sua peça está pronta. Escolha como baixar:';
     montarDownloads(fo, codigo);
     $('#feito').hidden = false; $('#feito').focus();
     $('#feito').scrollIntoView({ behavior: 'smooth', block: 'start' });
