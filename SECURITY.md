@@ -19,6 +19,8 @@ Este arquivo descreve o que já protege o Criou hoje, o que só um servidor vai 
 
 ## O que só o servidor resolve
 
+> **Atualização (28/11/2026):** os itens 1, 2, 3, 5 e 6 abaixo já estão no `worker/index.js` (cadastro por código, limite de tentativas e Turnstile opcional, cota e premium no servidor, webhook do Asaas com token, aceite dos termos, exportar e excluir conta). Eles passam a valer quando `CADASTRO_ABERTO` for `"1"`. Falta o item 4 (marca d'água aplicada no servidor). Como ligar: `worker/LEIA-ME.md`.
+
 Sem backend, qualquer regra que roda no navegador pode ser contornada por quem sabe abrir o inspetor: limpar os dados zera o limite diário, e a marca d'água da prévia pode ser apagada. Isso é aceitável no pré-lançamento, mas **não pode ser a proteção do plano pago**. O plano para o backend (Worker da Cloudflare):
 
 1. **Cadastro e sessão**: código de acesso por e-mail (sem senha), sessão em cookie `HttpOnly; Secure; SameSite=Lax`. Nunca guardar token no `localStorage`.

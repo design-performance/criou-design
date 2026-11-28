@@ -1,10 +1,31 @@
 {
-  // Site estático servido por um Worker da Cloudflare.
+  // Criou: site estático + API (/api/*) num Worker da Cloudflare.
   // Os arquivos do site ficam na raiz do repositório (o mesmo que o GitHub Pages publica).
-  // O que não deve ir para o ar está listado em .assetsignore.
+  // O que não deve ir para o ar está listado em .assetsignore. Passo a passo: worker/LEIA-ME.md
   "name": "design-por-pergunta",
+  "main": "worker/index.js",
   "compatibility_date": "2026-11-01",
   "assets": {
-    "directory": "./"
-  }
+    "directory": "./",
+    "binding": "ASSETS",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    { "binding": "DB", "database_name": "criou", "database_id": "6f5bc6a6-5dcc-45b5-8497-a6f4ff26ccea" }
+  ],
+  // Envio do código de acesso. O domínio precisa estar ativo no Email Service da Cloudflare.
+  "send_email": [
+    { "name": "EMAIL", "allowed_sender_addresses": ["acesso@crioudesign.com.br"] }
+  ],
+  "vars": {
+    // "1" quando o cadastro abrir de verdade: aí baixar passa a pedir conta.
+    "CADASTRO_ABERTO": "0",
+    "REMETENTE": "acesso@crioudesign.com.br",
+    // "sandbox" para testar pagamentos; "producao" quando a conta Asaas estiver aprovada.
+    "ASAAS_AMBIENTE": "sandbox",
+    // Chave pública do Turnstile (a secreta vai como segredo TURNSTILE_SECRET).
+    "TURNSTILE_SITE_KEY": "",
+    "MODO_DEV": "0"
+  },
+  "observability": { "enabled": true }
 }

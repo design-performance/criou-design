@@ -7,3 +7,10 @@ wrangler.jsonc
 testes
 SECURITY.md
 prototipo
+worker
+node_modules
+package.json
+package-lock.json
+.dev.vars
+.wrangler
+.gitignore

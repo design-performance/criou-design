@@ -389,3 +389,43 @@ details.mais>summary{display:block}
 /* Downloads em destaque depois de salvar */
 #baixar{margin:14px 0}
 #feito h2 span{display:block;font-size:.62em;font-weight:700;margin-top:4px}
+/* ---------- Conta ---------- */
+.conta-btn{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 14px;border-radius:999px;border:2px solid #fff;background:transparent;color:#fff;font-weight:700;font-size:14px;cursor:pointer;white-space:nowrap;flex:none}
+.conta-btn[hidden]{display:none}
+.conta-btn::before{content:"";width:16px;height:16px;flex:none;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.4' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6'/%3E%3C/svg%3E") center/contain no-repeat}
+.conta-btn:hover{background:rgba(255,255,255,.14)}
+.conta-btn.logado{background:var(--acc);border-color:var(--acc);color:var(--ink)}
+@media(max-width:640px){.conta-btn{font-size:0;gap:0;padding:0;width:40px;justify-content:center}.conta-btn::before{width:18px;height:18px}}
+.conta-dlg{border:2px solid var(--ink);border-radius:20px;padding:28px 24px 24px;width:min(440px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;box-shadow:8px 8px 0 var(--ink);color:var(--ink)}
+.conta-dlg::backdrop{background:rgba(17,17,17,.55)}
+.conta-dlg h2{font-size:30px;margin:0 30px 8px 0}
+.conta-dlg h2 em{font-style:normal;color:var(--pink)}
+.conta-dlg h3{font-size:18px;margin:0 0 6px}
+.conta-x{position:absolute;top:10px;right:10px;width:40px;height:40px;border-radius:50%;border:0;background:var(--fundo);font-size:22px;line-height:1;cursor:pointer}
+.conta-lede{color:var(--suave);margin:0 0 16px;overflow-wrap:anywhere}
+.conta-form{display:flex;flex-direction:column;gap:8px}
+.conta-form label{font-weight:700;font-size:14px}
+.conta-form input:not([type=checkbox]){min-height:48px;border:2px solid var(--linha);border-radius:12px;padding:0 14px;font-size:16px;background:#fff}
+.conta-form input:focus{border-color:var(--blue);outline:0}
+.conta-codigo{font-size:26px!important;letter-spacing:.35em;text-align:center;font-weight:800}
+.conta-aceite{display:flex!important;gap:10px;align-items:flex-start;font-weight:500!important;margin:6px 0}
+.conta-aceite input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--blue)}
+.conta-form .btn{margin-top:8px;width:100%}
+.conta-nota{font-size:13px;color:var(--suave);margin:6px 0 0}
+.conta-link{background:none;border:0;padding:0;color:var(--blue);text-decoration:underline;cursor:pointer;font-size:13px}
+.conta-erro{background:#ffe9ee;color:var(--erro);border-radius:10px;padding:10px 12px;font-size:14px;margin:4px 0 0}
+.conta-erro[hidden]{display:none}
+.conta-plano{margin:0 0 14px}
+.conta-bloco{border:2px solid var(--linha);border-radius:14px;padding:14px;margin:0 0 14px}
+.conta-bloco p{margin:0 0 10px;font-size:14px;color:var(--suave)}
+.conta-periodo{display:flex;flex-direction:column;gap:6px;margin:0 0 10px}
+.conta-periodo label{display:flex;gap:8px;align-items:center;font-weight:600;min-height:40px;border:2px solid var(--linha);border-radius:10px;padding:0 12px;cursor:pointer}
+.conta-periodo label:has(input:checked){border-color:var(--ink);background:var(--fundo)}
+.conta-bloco .btn{width:100%}
+.conta-acoes{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.conta-acoes .btn{min-height:42px;padding:0 16px;font-size:14px}
+.conta-perigo summary{cursor:pointer;color:var(--erro);font-weight:700;font-size:14px;min-height:36px;display:flex;align-items:center}
+.conta-perigo p{font-size:13px;color:var(--suave)}
+.btn.perigo{background:var(--erro);border-color:var(--erro);color:#fff;box-shadow:none;animation:none;width:100%}
+.btn.perigo::after{display:none}
+.conta-ts:empty{display:none}

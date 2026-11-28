@@ -23,6 +23,7 @@
   var LIBERADO = CADASTRADO && PLANO === 'essencial';
 
   var M = window.CriouMarca, F = window.CriouFormatos, MO = window.CriouMotor, MD = window.CriouModelos;
+  var C = window.CriouConta;
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
   function el(tag, attrs, html) {
@@ -715,25 +716,50 @@
   }
   function codigoNovo() { return 'CR-' + Date.now().toString(36).toUpperCase().slice(-5) + Math.random().toString(36).slice(2, 4).toUpperCase(); }
   function hoje() { return new Date().toISOString().slice(0, 10); }
-  function usoHoje() { try { var u = JSON.parse(localStorage.getItem('criou.uso') || '{}'); return u.dia === hoje() ? u.n : 0; } catch (e) { return 0; } }
+  function usoHoje() { if (C && C.estado.conta) return C.estado.conta.usoHoje || 0; try { var u = JSON.parse(localStorage.getItem('criou.uso') || '{}'); return u.dia === hoje() ? u.n : 0; } catch (e) { return 0; } }
   function contarUso() { try { localStorage.setItem('criou.uso', JSON.stringify({ dia: hoje(), n: usoHoje() + 1 })); } catch (e) { } }
   function bloqueadoPremium() { return PLANO === 'gratuito' && M.LAYOUTS[M.layout(est.layout)].premium; }
   function infoPlano() {
     var i = $('#plano-info'); if (!i) return;
-    i.textContent = !CADASTRADO ? 'Criar e salvar é livre. Para baixar, você vai precisar do cadastro gratuito, que abre em breve.'
+    i.textContent = !CADASTRADO ? 'Criar é livre. Para baixar, entre com seu e-mail: a conta é grátis e não tem senha.'
       : PLANO === 'gratuito' ? 'Grátis: ' + usoHoje() + ' de ' + LIMITE_DIA + ' peças hoje, em PNG com marca d’água discreta. Layouts premium no Essencial.' : 'Plano Essencial: sem limite no uso normal.';
   }
+  function msgLimite() { $('#msgs').insertAdjacentHTML('afterbegin', '<div class="msg premium"><b>Limite de hoje.</b> O plano gratuito cria até ' + LIMITE_DIA + ' peças por dia. Amanhã libera de novo, ou conheça o Essencial, sem limite no uso normal.</div>'); }
+  function msgPremium() { $('#msgs').insertAdjacentHTML('afterbegin', '<div class="msg premium"><b>Layout premium.</b> Ele faz parte do plano Essencial. Você pode ver a prévia à vontade; para registrar no gratuito, escolha um layout básico ou elaborado.</div>'); $('#layouts').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   function registrar(e) {
-    e.preventDefault();
+    if (e && e.preventDefault) e.preventDefault();
     var v = mensagens(true);
     if (!v.ok) { if (window.matchMedia('(max-width:760px)').matches) aba('info'); var p = $('#form-peca .tem-erro input, #form-peca .tem-erro textarea, #form-peca .tem-erro .fmt-campo'); if (p) setTimeout(function () { p.focus(); }, 300); return; }
-    if (bloqueadoPremium()) { $('#msgs').insertAdjacentHTML('afterbegin', '<div class="msg premium"><b>Layout premium.</b> Ele faz parte do plano Essencial. Você pode ver a prévia à vontade; para registrar no gratuito, escolha um layout básico ou elaborado.</div>'); $('#layouts').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
-    /* Editar uma peça é livre até EDICOES_LIVRES vezes; depois disso conta como peça nova no gratuito. */
+    if (bloqueadoPremium()) { msgPremium(); return; }
+    var S = C ? C.estado : {};
+    /* Cadastro aberto e sem conta: pede para entrar e continua daqui depois. */
+    if (S.api && S.cadastroAberto && !S.conta) {
+      C.entrar('Para salvar e baixar, entre ou crie sua conta grátis. É só o e-mail, sem senha.').then(function (ok) { if (ok) registrar(); });
+      return;
+    }
     var antiga = est.editando ? lerPecas().filter(function (x) { return x.codigo === est.editando; })[0] : null;
     var edicoes = antiga ? (antiga.edicoes || 0) + 1 : 0, contaComoNova = !antiga || edicoes > EDICOES_LIVRES;
-    if (PLANO === 'gratuito' && contaComoNova && usoHoje() >= LIMITE_DIA) { $('#msgs').insertAdjacentHTML('afterbegin', '<div class="msg premium"><b>Limite de hoje.</b> O plano gratuito cria até ' + LIMITE_DIA + ' peças por dia. Amanhã libera de novo, ou conheça o Essencial, sem limite no uso normal.</div>'); return; }
-    var fo = formatoAtual(), lista = lerPecas(), codigo = est.editando || codigoNovo();
+    var codigo = est.editando || codigoNovo();
+    /* Com conta: o servidor confere a cota e o layout premium. */
+    if (S.api && S.conta) {
+      var b = $('#registrar'); if (b) { b.disabled = true; b.setAttribute('aria-busy', 'true'); }
+      C.registrarPeca(codigo, est.layout).then(function (r) {
+        if (b) { b.disabled = false; b.removeAttribute('aria-busy'); }
+        if (r.ok) { concluir(codigo, r.novaPeca ? 0 : edicoes); return; }
+        if (r.erro === 'limite') { msgLimite(); infoPlano(); return; }
+        if (r._status === 402) { msgPremium(); return; }
+        if (r._status === 401) { C.entrar('Sua sessão terminou. Entre de novo para salvar e baixar.').then(function (ok) { if (ok) registrar(); }); return; }
+        aviso(r.erro || 'Não consegui salvar agora. Tente de novo.');
+      }).catch(function () { if (b) { b.disabled = false; b.removeAttribute('aria-busy'); } aviso('Sem conexão. Confira a internet e tente de novo.'); });
+      return;
+    }
+    /* Versão de teste (sem servidor ou com o cadastro fechado): regras do gratuito neste aparelho. */
+    if (PLANO === 'gratuito' && contaComoNova && usoHoje() >= LIMITE_DIA) { msgLimite(); return; }
     if (contaComoNova) { contarUso(); edicoes = 0; }
+    concluir(codigo, edicoes);
+  }
+  function concluir(codigo, edicoes) {
+    var fo = formatoAtual(), lista = lerPecas();
     infoPlano();
     var reg = { codigo: codigo, edicoes: edicoes, formato: fo.id, estilo: est.layout, par: est.par, cor: est.cor, corDest: est.corDest || '', dados: est.dados, quando: new Date().toISOString(), comFoto: !!est.imagem };
     lista = lista.filter(function (x) { return x.codigo !== codigo; }); lista.unshift(reg);
@@ -754,7 +780,10 @@
   function montarDownloads(fo, codigo) {
     var caixa = $('#baixar'); caixa.innerHTML = '';
     if (!CADASTRADO) {
-      caixa.innerHTML = '<p class="ajuda"><b>Para baixar, falta o cadastro gratuito</b>, que abre em breve. Sua peça já está salva em "Minhas peças". No plano gratuito, o download sai em PNG com uma marca d\'água discreta; no Essencial, em PNG, JPG, PDF e PowerPoint, sem marca.</p>';
+      caixa.innerHTML = '<p class="ajuda"><b>Para baixar, entre ou crie sua conta grátis.</b> É só o e-mail, sem senha. Sua peça já está salva em "Minhas peças".</p>';
+      var be = el('button', { type: 'button', class: 'btn' }, 'Entrar e baixar');
+      be.addEventListener('click', function () { C.entrar().then(function (ok) { if (ok) registrar(); }); });
+      caixa.appendChild(be);
       return;
     }
     var lista = fo.kit ? fo.kit.map(F.porId) : [fo];
@@ -819,6 +848,37 @@
   $$('.abas [data-aba]').forEach(function (b) { b.addEventListener('click', function () { aba(b.getAttribute('data-aba')); }); });
   $$('[data-ir-aba]').forEach(function (b) { b.addEventListener('click', function () { aba(b.getAttribute('data-ir-aba')); }); });
   $$('.ir-form').forEach(function (a) { a.addEventListener('click', function (e) { e.preventDefault(); if (window.matchMedia('(max-width:760px)').matches) aba('info'); else $('#form-peca').scrollIntoView({ behavior: 'smooth', block: 'start' }); }); });
+
+  /* ---------- Conta (servidor) ----------
+     Sem servidor (GitHub Pages) ou com o cadastro fechado e sem conta: segue a versão de teste.
+     Com conta: o plano e a cota vêm do servidor; os atalhos de teste deixam de valer. */
+  function aplicarConta(s) {
+    var antes = String([CADASTRADO, PLANO, LIBERADO]);
+    if (s.api && (s.cadastroAberto || s.conta)) {
+      CADASTRO_ABERTO = s.cadastroAberto; MODO_TESTE = false;
+      CADASTRADO = !!s.conta; PLANO = s.conta ? s.conta.plano : 'gratuito';
+    } else {
+      CADASTRO_ABERTO = false; MODO_TESTE = true; CADASTRADO = true;
+      PLANO = Q0.get('plano') === 'essencial' ? 'essencial' : 'gratuito';
+    }
+    LIBERADO = CADASTRADO && PLANO === 'essencial';
+    var bt = $('#conta-btn');
+    if (bt) { bt.hidden = !s.api || (!s.cadastroAberto && !s.conta && !Q0.has('conta')); bt.textContent = s.conta ? 'Minha conta' : 'Entrar'; bt.classList.toggle('logado', !!s.conta); }
+    var av = $('#aviso-topo span'); if (av && s.api && s.cadastroAberto) av.innerHTML = '<b>Pré-lançamento:</b> as peças ficam salvas neste aparelho.';
+    infoPlano();
+    if (antes !== String([CADASTRADO, PLANO, LIBERADO])) {
+      if (!$('#vista-criar').hidden) { desenharLayouts(); atualizarPrevia(); }
+      if (!$('#feito').hidden && est.editando) montarDownloads(formatoAtual(), est.editando);
+    }
+  }
+  if (C) {
+    C.aoMudar(aplicarConta);
+    C.iniciar();
+    var btConta = $('#conta-btn');
+    if (btConta) btConta.addEventListener('click', function () { C.minhaConta(); });
+    /* Volta da página de pagamento: confere o plano de novo. */
+    if (Q0.get('assinatura') === 'ok') setTimeout(function () { C.atualizar(); }, 4000);
+  }
 
   /* ---------- Início ---------- */
   if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!$('#vista-criar').hidden) { desenharLayouts(); atualizarPrevia(); } });
