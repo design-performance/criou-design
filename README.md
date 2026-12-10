@@ -4,7 +4,9 @@
 
 Não é um editor. Não tem tela de edição livre: só aparecem escolhas seguras, como combinações de cores que passam no teste de contraste.
 
-> Protótipo. A marca de exemplo é a JS® (Joander Santos). Padaria Aurora e Clínica Ventura são marcas fictícias, usadas para mostrar a troca de marca.
+![Criou](og-criou.png)
+
+> Pré-lançamento (dez/2026): o Estúdio e o cadastro por código já funcionam; falta ligar o domínio crioudesign.com.br e abrir o cadastro (`CADASTRO_ABERTO=1`). A marca de exemplo é a JS® (Joander Santos). Padaria Aurora e Clínica Ventura são marcas fictícias, usadas para mostrar a troca de marca.
 
 ## O que está no ar
 
@@ -29,13 +31,26 @@ wrangler.jsonc        Worker da Cloudflare que serve o site (.assetsignore lista
 
 O motor (`js/motor.js`) é um só para qualquer marca: recebe o pacote de marca, o formato e as respostas, e devolve a peça e as decisões. Os eventos de conversão da Parte 6.3 já são registrados em `window.__eventos`; vão para a API quando o backend existir.
 
-## Próximos passos (MVP)
+## Conta, acesso e segurança (`worker/index.js`)
 
-1. Cadastro por código (Brevo), Turnstile e bloqueio de e-mail temporário.
-2. Banco D1 (contas, marcas, peças, aceite dos termos) e R2 (logos, fotos).
-3. Download da primeira campanha sem marca d'água, uma por pessoa e por empresa.
-4. Assinatura mensal e anual pelo Asaas, com cancelamento no painel.
-5. Termos de Uso e Política de Privacidade revisados por advogado e publicados.
+- **Entrar sem senha:** a pessoa digita o e-mail e recebe um **código de 6 números** (Cloudflare Email Sending, remetente `acesso@crioudesign.com.br`). O código vale 10 minutos, é guardado só como hash (SHA-256 com o segredo `SEGREDO`), conta as tentativas erradas e some depois de usado. Funciona em qualquer aparelho: dá para abrir o e-mail no celular e digitar o código no computador.
+- **Sessão** em cookie HttpOnly, Secure e SameSite; o app nunca vê o token.
+- **Proteções:** conferência de origem nas chamadas da API, limite de pedidos, bloqueio de e-mail temporário, Turnstile opcional (`TURNSTILE_SITE_KEY`) e cota diária do plano gratuito conferida no servidor (layouts premium bloqueados no gratuito).
+- **Cabeçalhos** em `_headers` (CSP, HSTS, X-Frame-Options, Permissions-Policy); `node testes/seguranca/conferir.mjs` confere o hash da CSP.
+- **Assinatura Essencial** pelo Asaas (aguarda o CNPJ); passo a passo em `worker/LEIA-ME.md`.
+
+## Compartilhamento e ícone
+
+Todas as páginas têm ícone da aba (`favicon-32.png`, `apple-touch-icon.png`) e cartão de compartilhamento (Open Graph/Twitter) com `og-criou.png` (1200×630), no bloco entre `<!--seo-->` e `<!--/seo-->` logo depois do `<title>`. As fontes do cartão e do ícone ficam em `ferramentas/og/` (fora da publicação; renderize com Playwright usando Anton e Inter do `@fontsource`).
+
+**Quando ligar o domínio:** troque `https://design-por-pergunta.joandersantos.workers.dev/` por `https://crioudesign.com.br/` nos blocos `<!--seo-->` (um comando: `grep -rl 'joandersantos.workers.dev' --include=index.html . | xargs sed -i 's#https://design-por-pergunta.joandersantos.workers.dev/#https://crioudesign.com.br/#g'`).
+
+## Próximos passos (lançamento)
+
+1. Domínio `crioudesign.com.br` na Cloudflare e Email Sending ativo.
+2. Segredo `SEGREDO`, Turnstile e `CADASTRO_ABERTO=1`.
+3. Trocar o texto da faixa de pré-lançamento e os links do cartão de compartilhamento para o domínio.
+4. Assinatura Essencial no Asaas (depois do CNPJ).
 
 ## Testar no computador
 
