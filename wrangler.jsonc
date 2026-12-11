@@ -24,7 +24,7 @@
   ],
   "vars": {
     // "1" quando o cadastro abrir de verdade: aí baixar passa a pedir conta.
-    "CADASTRO_ABERTO": "0",
+    "CADASTRO_ABERTO": "1",
     "REMETENTE": "acesso@crioudesign.com.br",
     // "sandbox" para testar pagamentos; "producao" quando a conta Asaas estiver aprovada.
     "ASAAS_AMBIENTE": "sandbox",

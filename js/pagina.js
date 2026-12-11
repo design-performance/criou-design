@@ -42,10 +42,10 @@ per.addEventListener('click',e=>{const b=e.target.closest('button[data-p]');if(!
   document.getElementById('eco').textContent=anual?'Economize R$ 59,80 em relação a 12 mensalidades.':'Cancele quando quiser, pelo painel.';});
 }
 
-/* Aviso de pré-lançamento: some quando a pessoa fecha (e continua fechado nas próximas visitas). */
+/* Aviso de lançamento: some quando a pessoa fecha (e continua fechado nas próximas visitas). */
 (function () {
   var pre = document.getElementById('pre'), x = document.getElementById('pre-x');
   if (!pre || !x) return;
-  try { if (localStorage.getItem('criou.aviso.fechado') === '1') pre.hidden = true; } catch (e) { }
-  x.addEventListener('click', function () { pre.hidden = true; try { localStorage.setItem('criou.aviso.fechado', '1'); } catch (e) { } });
+  try { if (localStorage.getItem('criou.aviso.lancamento') === '1') pre.hidden = true; } catch (e) { }
+  x.addEventListener('click', function () { pre.hidden = true; try { localStorage.setItem('criou.aviso.lancamento', '1'); } catch (e) { } });
 })();

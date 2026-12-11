@@ -864,7 +864,7 @@
     LIBERADO = CADASTRADO && PLANO === 'essencial';
     var bt = $('#conta-btn');
     if (bt) { bt.hidden = !s.api || (!s.cadastroAberto && !s.conta && !Q0.has('conta')); bt.textContent = s.conta ? 'Minha conta' : 'Entrar'; bt.classList.toggle('logado', !!s.conta); }
-    var av = $('#aviso-topo span'); if (av && s.api && s.cadastroAberto) av.innerHTML = '<b>Pré-lançamento:</b> as peças ficam salvas neste aparelho.';
+    var av = $('#aviso-topo span'); if (av && s.api && s.cadastroAberto) av.innerHTML = 'Suas peças ficam salvas neste aparelho.';
     infoPlano();
     if (antes !== String([CADASTRADO, PLANO, LIBERADO])) {
       if (!$('#vista-criar').hidden) { desenharLayouts(); atualizarPrevia(); }

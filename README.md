@@ -6,7 +6,7 @@ Não é um editor. Não tem tela de edição livre: só aparecem escolhas segura
 
 ![Criou](og-criou.png)
 
-> Pré-lançamento (dez/2026): o Estúdio e o cadastro por código já funcionam; falta ligar o domínio crioudesign.com.br e abrir o cadastro (`CADASTRO_ABERTO=1`). A marca de exemplo é a JS® (Joander Santos). Padaria Aurora e Clínica Ventura são marcas fictícias, usadas para mostrar a troca de marca.
+> **No ar desde 11/12/2026** em crioudesign.com.br, grátis com limites (cadastro só com e-mail e código, 3 peças por dia, layouts básicos e elaborados, PNG com marca d'água). O Essencial aparece como "em breve" até o Asaas ficar pronto. A marca de exemplo é a JS® (Joander Santos). Padaria Aurora e Clínica Ventura são marcas fictícias, usadas para mostrar a troca de marca.
 
 ## O que está no ar
 
@@ -48,8 +48,10 @@ Todas as páginas têm ícone da aba (`favicon-32.png`, `apple-touch-icon.png`) 
 ## Próximos passos (lançamento)
 
 1. ~~Domínio `crioudesign.com.br` na Cloudflare~~ (feito) e Email Sending ativo.
-2. Segredo `SEGREDO`, Turnstile e `CADASTRO_ABERTO=1`.
-3. Trocar o texto da faixa de pré-lançamento e os links do cartão de compartilhamento para o domínio.
+2. ~~Segredo `SEGREDO` e `CADASTRO_ABERTO=1`~~ (feito); Turnstile pendente.
+3. ~~Faixa de lançamento e cartão de compartilhamento no domínio~~ (feito).
+- **E-mail do código:** sai pelo correio interno do Briefly (service binding `CORREIO` → entrypoint `Correio` do Worker do Briefly, Brevo), porque o Email Sending da Cloudflare no plano gratuito só entrega para endereços verificados. Remetente: "Criou" <acesso@briefly.app.br> até o domínio do Criou ser verificado no Brevo.
+- **Publicação:** Workers Builds ligado ao repositório (ramo main) desde 11/12/2026.
 4. Assinatura Essencial no Asaas (depois do CNPJ).
 
 ## Testar no computador
