@@ -137,6 +137,7 @@
       <form class="cartao" id="form-entrada" novalidate>
         <h1 id="t-entrada" style="font-size:clamp(34px,5vw,52px)">E aí, <em class="marcador">cria?</em></h1>
         <p class="lede">Três respostas e você já está criando. Dá para mudar tudo depois.</p>
+        <p class="ajuda" id="e-ja-tem" hidden style="margin:-4px 0 14px">Já usou o Criou? <button type="button" class="btn-mini" id="e-entrar">Entrar com o e-mail</button> e sua marca e suas peças voltam.</p>
         <div class="campo"><label for="e-nome">Qual é o nome da sua marca?</label><input id="e-nome" type="text" maxlength="40" autocomplete="organization" placeholder="Ex.: Studio Vento" required></div>
         <div class="campo">
           <span class="rot" id="r-elogo">Tem logotipo? <span class="opc">· opcional</span></span>
@@ -244,7 +245,7 @@
 
   <!-- ============ MINHAS PEÇAS ============ -->
   <section class="vista" id="vista-pecas" hidden aria-labelledby="t-pecas">
-    <div class="cab"><div><h1 id="t-pecas">Minhas <em>peças</em></h1><p class="lede">Tudo o que você registrou neste aparelho. As fotos não ficam guardadas: ao reabrir, escolha a foto de novo.</p></div></div>
+    <div class="cab"><div><h1 id="t-pecas">Minhas <em>peças</em></h1><p class="lede">Suas peças salvas. Entrando com o e-mail, elas aparecem em qualquer aparelho. As fotos não ficam guardadas: ao reabrir, escolha a foto de novo.</p></div></div>
     <div class="lista-pecas" id="lista-pecas"></div>
   </section>
 </main>

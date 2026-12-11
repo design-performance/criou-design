@@ -157,6 +157,7 @@
         marca.nome = $('#e-nome').value.trim();
         marca.configurada = true;
         if (!M.salvar(marca)) { $('#e-erro').textContent = 'O logotipo é grande demais para guardar neste aparelho. Use um arquivo menor.'; return; }
+        if (C) C.salvarMarcaNaConta(M.ler());
         ir('criar');
         var t = $('#t-criar'); if (t) { t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true }); }
       });
@@ -252,6 +253,7 @@
       rascunho.configurada = true;
       if (!M.salvar(rascunho)) { $('#m-salvo').textContent = 'O logotipo é grande demais para guardar neste aparelho. Use um arquivo menor (até uns 300 KB).'; return; }
       marca = clone(rascunho);
+      if (C) C.salvarMarcaNaConta(M.ler());
       est.par = marca.fontesMarca ? 'marca' : (est.par === 'marca' ? 'auto' : est.par);
       $('#m-salvo').textContent = 'Marca salva. As próximas peças já saem assim.';
       aviso('Marca salva');
@@ -743,7 +745,7 @@
     /* Com conta: o servidor confere a cota e o layout premium. */
     if (S.api && S.conta) {
       var b = $('#registrar'); if (b) { b.disabled = true; b.setAttribute('aria-busy', 'true'); }
-      C.registrarPeca(codigo, est.layout).then(function (r) {
+      C.registrarPeca(codigo, est.layout, receitaAtual()).then(function (r) {
         if (b) { b.disabled = false; b.removeAttribute('aria-busy'); }
         if (r.ok) { concluir(codigo, r.novaPeca ? 0 : edicoes); return; }
         if (r.erro === 'limite') { msgLimite(); infoPlano(); return; }
@@ -757,6 +759,10 @@
     if (PLANO === 'gratuito' && contaComoNova && usoHoje() >= LIMITE_DIA) { msgLimite(); return; }
     if (contaComoNova) { contarUso(); edicoes = 0; }
     concluir(codigo, edicoes);
+  }
+  function receitaAtual() {
+    var fo = formatoAtual();
+    return { formato: fo.id, estilo: est.layout, par: est.par, cor: est.cor, corDest: est.corDest || '', dados: est.dados, comFoto: !!est.imagem };
   }
   function concluir(codigo, edicoes) {
     var fo = formatoAtual(), lista = lerPecas();
@@ -864,15 +870,53 @@
     LIBERADO = CADASTRADO && PLANO === 'essencial';
     var bt = $('#conta-btn');
     if (bt) { bt.hidden = !s.api || (!s.cadastroAberto && !s.conta && !Q0.has('conta')); bt.textContent = s.conta ? 'Minha conta' : 'Entrar'; bt.classList.toggle('logado', !!s.conta); }
-    var av = $('#aviso-topo span'); if (av && s.api && s.cadastroAberto) av.innerHTML = 'Suas peças ficam salvas neste aparelho.';
+    var av = $('#aviso-topo span'); if (av && s.api && s.cadastroAberto) av.innerHTML = s.conta ? 'Suas peças e sua marca ficam salvas na sua conta.' : 'Suas peças ficam salvas neste aparelho. Entre com o e-mail para vê-las em qualquer aparelho.';
+    if (s.conta && !sincronizado) { sincronizado = true; sincronizar(); }
+    var jt = $('#e-ja-tem'); if (jt) jt.hidden = !(s.api && s.cadastroAberto && !s.conta);
+    if (!s.conta) sincronizado = false;
     infoPlano();
     if (antes !== String([CADASTRADO, PLANO, LIBERADO])) {
       if (!$('#vista-criar').hidden) { desenharLayouts(); atualizarPrevia(); }
       if (!$('#feito').hidden && est.editando) montarDownloads(formatoAtual(), est.editando);
     }
   }
+  /* Traz da conta as peças e a marca (outro aparelho com o mesmo e-mail) e manda as deste aparelho. */
+  var sincronizado = false;
+  function sincronizar() {
+    C.pecasDaConta().then(function (remotas) {
+      var locais; try { locais = JSON.parse(localStorage.getItem(CHAVE_PECAS)) || []; } catch (e) { locais = []; }
+      if (!Array.isArray(locais)) locais = [];
+      var porCodigo = {}; locais.forEach(function (p) { if (p && p.codigo) porCodigo[p.codigo] = p; });
+      var novas = 0;
+      remotas.forEach(function (r) {
+        if (!r || !r.codigo) return;
+        var l = porCodigo[r.codigo];
+        if (!l) { porCodigo[r.codigo] = r; novas++; }
+        else if (r.quando && (!l.quando || r.quando > l.quando)) porCodigo[r.codigo] = Object.assign({}, l, r);
+      });
+      var lista = Object.keys(porCodigo).map(function (k) { return porCodigo[k]; }).sort(function (a, b) { return String(b.quando || '').localeCompare(String(a.quando || '')); }).slice(0, 200);
+      try { localStorage.setItem(CHAVE_PECAS, JSON.stringify(lista)); } catch (e) { }
+      if (novas) aviso(novas === 1 ? '1 peça da sua conta chegou em Minhas peças' : novas + ' peças da sua conta chegaram em Minhas peças');
+      if (!$('#vista-pecas').hidden) montarPecas();
+    });
+    C.marcaDaConta().then(function (remota) {
+      if (remota && !marca.configurada) {
+        var m = M.limpar(remota);
+        if (M.salvar(m)) {
+          marca = M.ler();
+          aviso('Sua marca foi carregada da conta');
+          if (!$('#vista-entrada').hidden) ir('criar');
+          else if (!$('#vista-criar').hidden) { desenharLayouts(); atualizarPrevia(); }
+        }
+      } else if (!remota && marca.configurada) {
+        C.salvarMarcaNaConta(M.ler());
+      }
+    });
+  }
+
   if (C) {
     C.aoMudar(aplicarConta);
+    var bEntrar = $('#e-entrar'); if (bEntrar) bEntrar.addEventListener('click', function () { C.entrar('Entre com o mesmo e-mail que você usou antes. Mandamos um código, sem senha.'); });
     C.iniciar();
     var btConta = $('#conta-btn');
     if (btConta) btConta.addEventListener('click', function () { C.minhaConta(); });

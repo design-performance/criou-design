@@ -214,16 +214,23 @@
   }
 
   /* Registra a peça no servidor (cota e premium conferidos lá). */
-  function registrarPeca(codigo, layout) {
-    return api('POST', '/api/peca', { codigo: codigo, layout: layout }).then(function (r) {
+  function registrarPeca(codigo, layout, receita) {
+    return api('POST', '/api/peca', { codigo: codigo, layout: layout, receita: receita || null }).then(function (r) {
       if (r.ok && estado.conta) { estado.conta.usoHoje = r.usoHoje; estado.conta.plano = r.plano; avisar(); }
       if (r._status === 401) { estado.conta = null; avisar(); }
       return r;
     });
   }
 
+  /* Minhas peças e marca na conta (aparecem em qualquer aparelho com o mesmo e-mail). */
+  function pecasDaConta() { return api('GET', '/api/pecas').then(function (r) { return r.ok && Array.isArray(r.pecas) ? r.pecas : []; }).catch(function () { return []; }); }
+  function marcaDaConta() { return api('GET', '/api/marca').then(function (r) { return r.ok ? r.marca : null; }).catch(function () { return null; }); }
+  function salvarMarcaNaConta(m) { if (!estado.conta) return Promise.resolve(false); return api('POST', '/api/marca', { marca: m }).then(function (r) { return !!r.ok; }).catch(function () { return false; }); }
+  function apagarPecaDaConta(codigo) { if (!estado.conta) return Promise.resolve(false); return api('POST', '/api/peca/apagar', { codigo: codigo }).then(function (r) { return !!r.ok; }).catch(function () { return false; }); }
+
   window.CriouConta = {
     estado: estado, iniciar: iniciar, atualizar: atualizar, entrar: entrar, minhaConta: minhaConta,
     registrarPeca: registrarPeca, aoMudar: function (f) { ouvintes.push(f); },
+    pecasDaConta: pecasDaConta, marcaDaConta: marcaDaConta, salvarMarcaNaConta: salvarMarcaNaConta, apagarPecaDaConta: apagarPecaDaConta,
   };
 })();

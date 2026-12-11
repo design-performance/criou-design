@@ -34,6 +34,7 @@ O motor (`js/motor.js`) é um só para qualquer marca: recebe o pacote de marca,
 ## Conta, acesso e segurança (`worker/index.js`)
 
 - **Entrar sem senha:** a pessoa digita o e-mail e recebe um **código de 6 números** (Cloudflare Email Sending, remetente `acesso@crioudesign.com.br`). O código vale 10 minutos, é guardado só como hash (SHA-256 com o segredo `SEGREDO`), conta as tentativas erradas e some depois de usado. Funciona em qualquer aparelho: dá para abrir o e-mail no celular e digitar o código no computador.
+- **Minhas peças em qualquer aparelho:** com a conta, a receita de cada peça (recado, formato, layout, cores) vai junto ao registrar (`POST /api/peca`, coluna `receita`) e a marca com o logo fica em `marcas` (`GET/POST /api/marca`, até 1,5 MB). Ao entrar em outro aparelho, `GET /api/pecas` e `GET /api/marca` trazem tudo e o app mescla com o que já está no aparelho. Fotos das peças ficam só no aparelho. "Baixar meus dados" inclui receitas e marca; "Excluir conta" apaga tudo.
 - **Sessão** em cookie HttpOnly, Secure e SameSite; o app nunca vê o token.
 - **Proteções:** conferência de origem nas chamadas da API, limite de pedidos, bloqueio de e-mail temporário, Turnstile opcional (`TURNSTILE_SITE_KEY`) e cota diária do plano gratuito conferida no servidor (layouts premium bloqueados no gratuito).
 - **Cabeçalhos** em `_headers` (CSP, HSTS, X-Frame-Options, Permissions-Policy); `node testes/seguranca/conferir.mjs` confere o hash da CSP.

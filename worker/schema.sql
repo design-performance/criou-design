@@ -43,6 +43,15 @@ CREATE TABLE IF NOT EXISTS pecas (
   PRIMARY KEY (conta_id, codigo)
 );
 CREATE INDEX IF NOT EXISTS pecas_dia ON pecas(conta_id, dia);
+-- Colunas receita (JSON da peça: recado, formato, layout, cores) e quando são criadas pelo Worker
+-- (ALTER TABLE) na primeira vez; num banco novo, adicione: ALTER TABLE pecas ADD COLUMN receita TEXT; ALTER TABLE pecas ADD COLUMN quando TEXT;
+
+-- Marca da conta (cores, fontes, logo em data URL), para aparecer em qualquer aparelho.
+CREATE TABLE IF NOT EXISTS marcas (
+  conta_id   TEXT PRIMARY KEY,
+  dados      TEXT NOT NULL,
+  atualizada TEXT NOT NULL
+);
 
 -- Limite de tentativas (por IP e por e-mail), em janelas de tempo.
 CREATE TABLE IF NOT EXISTS limites (

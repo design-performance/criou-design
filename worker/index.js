@@ -76,10 +76,10 @@ function emailValido(e) {
 }
 function ip(req) { return req.headers.get('cf-connecting-ip') || 'local'; }
 
-async function corpo(req) {
+async function corpo(req, max = 8000) {
   if (!(req.headers.get('content-type') || '').includes('application/json')) falha('Formato inválido.', 415);
   const t = await req.text();
-  if (t.length > 8000) falha('Pedido grande demais.', 413);
+  if (t.length > max) falha('Pedido grande demais.', 413);
   try { return JSON.parse(t || '{}'); } catch { falha('Formato inválido.'); }
 }
 
@@ -150,6 +150,10 @@ async function rotear(req, env, url) {
   if (p === '/api/entrar' && m === 'POST') return entrar(req, env, url);
   if (p === '/api/sair' && m === 'POST') return sair(req, env, url);
   if (p === '/api/peca' && m === 'POST') return registrarPeca(req, env);
+  if (p === '/api/pecas' && m === 'GET') return listarPecas(req, env);
+  if (p === '/api/peca/apagar' && m === 'POST') return apagarReceita(req, env);
+  if (p === '/api/marca' && m === 'GET') return lerMarca(req, env);
+  if (p === '/api/marca' && m === 'POST') return salvarMarca(req, env);
   if (p === '/api/conta/dados' && m === 'GET') return meusDados(req, env);
   if (p === '/api/conta' && m === 'DELETE') return excluirConta(req, env, url);
   if (p === '/api/assinar' && m === 'POST') return assinar(req, env);
@@ -266,10 +270,68 @@ async function sair(req, env, url) {
   return json({ ok: true }, 200, { 'set-cookie': cookieSessao(url, '', 0) });
 }
 
+/* ---------- Minhas peças e marca na conta ----------
+   Para quem entrou com o e-mail: a "receita" de cada peça (recado, formato, layout, cores)
+   e a marca (com o logo) ficam na conta, para aparecerem em qualquer aparelho.
+   Fotos das peças continuam só no aparelho. */
+let tabelasContaOk = false;
+async function tabelasConta(env) {
+  if (tabelasContaOk) return;
+  for (const col of ['receita TEXT', 'quando TEXT']) {
+    try { await env.DB.prepare('ALTER TABLE pecas ADD COLUMN ' + col).run(); } catch (e) { /* já existe */ }
+  }
+  await env.DB.prepare('CREATE TABLE IF NOT EXISTS marcas (conta_id TEXT PRIMARY KEY, dados TEXT NOT NULL, atualizada TEXT NOT NULL)').run();
+  tabelasContaOk = true;
+}
+const RECEITA_MAX = 16000, MARCA_MAX = 1500000;
+function receitaTexto(r) {
+  if (!r || typeof r !== 'object' || Array.isArray(r)) return null;
+  const t = JSON.stringify(r);
+  return t.length <= RECEITA_MAX ? t : null;
+}
+async function listarPecas(req, env) {
+  const c = await exigirConta(req, env);
+  await tabelasConta(env);
+  const r = await env.DB.prepare('SELECT codigo, receita, quando FROM pecas WHERE conta_id = ?1 AND receita IS NOT NULL ORDER BY quando DESC LIMIT 200').bind(c.id).all();
+  const pecas = [];
+  for (const x of r.results || []) { try { pecas.push(Object.assign(JSON.parse(x.receita), { codigo: x.codigo, quando: x.quando })); } catch (e) { } }
+  return json({ ok: true, pecas });
+}
+async function apagarReceita(req, env) {
+  const c = await exigirConta(req, env);
+  const b = await corpo(req);
+  const codigo = String(b.codigo || '');
+  if (!/^[A-Z0-9-]{4,20}$/i.test(codigo)) falha('Código de peça inválido.');
+  await tabelasConta(env);
+  // Só tira a receita da conta; o registro continua contando na cota do dia.
+  await env.DB.prepare('UPDATE pecas SET receita = NULL WHERE conta_id = ?1 AND codigo = ?2').bind(c.id, codigo).run();
+  return json({ ok: true });
+}
+async function lerMarca(req, env) {
+  const c = await exigirConta(req, env);
+  await tabelasConta(env);
+  const r = await env.DB.prepare('SELECT dados, atualizada FROM marcas WHERE conta_id = ?1').bind(c.id).first();
+  let marca = null; try { marca = r ? JSON.parse(r.dados) : null; } catch (e) { }
+  return json({ ok: true, marca, atualizada: r ? r.atualizada : null });
+}
+async function salvarMarca(req, env) {
+  const c = await exigirConta(req, env);
+  await limitar(env, 'marca:' + c.id, 60, 3600);
+  const b = await corpo(req, MARCA_MAX + 2000);
+  const m = b.marca;
+  if (!m || typeof m !== 'object' || Array.isArray(m)) falha('Marca inválida.');
+  const t = JSON.stringify(m);
+  if (t.length > MARCA_MAX) falha('O logotipo é grande demais. Use um arquivo menor.', 413);
+  await tabelasConta(env);
+  await env.DB.prepare('INSERT INTO marcas (conta_id, dados, atualizada) VALUES (?1, ?2, ?3) ON CONFLICT(conta_id) DO UPDATE SET dados = excluded.dados, atualizada = excluded.atualizada')
+    .bind(c.id, t, new Date().toISOString()).run();
+  return json({ ok: true });
+}
+
 /* Registrar uma peça: aqui a cota do gratuito e os layouts premium são conferidos de verdade. */
 async function registrarPeca(req, env) {
   const c = await exigirConta(req, env);
-  const b = await corpo(req);
+  const b = await corpo(req, RECEITA_MAX + 2000);
   const codigo = String(b.codigo || '');
   const layout = String(b.layout || '');
   if (!/^[A-Z0-9-]{4,20}$/i.test(codigo)) falha('Código de peça inválido.');
@@ -287,17 +349,26 @@ async function registrarPeca(req, env) {
     `INSERT INTO pecas (conta_id, codigo, dia, edicoes) VALUES (?1, ?2, ?3, ?4)
      ON CONFLICT(conta_id, codigo) DO UPDATE SET dia = excluded.dia, edicoes = excluded.edicoes`)
     .bind(c.id, codigo, nova ? diaBR() : antiga.dia, nova ? 0 : edicoes).run();
+  const rec = receitaTexto(b.receita);
+  if (rec) {
+    await tabelasConta(env);
+    await env.DB.prepare('UPDATE pecas SET receita = ?3, quando = ?4 WHERE conta_id = ?1 AND codigo = ?2').bind(c.id, codigo, rec, new Date().toISOString()).run();
+  }
   return json({ ok: true, plano, novaPeca: nova, usoHoje: await usoHoje(env, c.id), limite: LIMITE_DIA });
 }
 
 /* LGPD: a pessoa pode ver o que guardamos e apagar a conta. */
 async function meusDados(req, env) {
   const c = await exigirConta(req, env);
-  const pecas = await env.DB.prepare('SELECT codigo, dia, edicoes FROM pecas WHERE conta_id = ?1 ORDER BY dia DESC').bind(c.id).all();
+  await tabelasConta(env);
+  const pecas = await env.DB.prepare('SELECT codigo, dia, edicoes, receita, quando FROM pecas WHERE conta_id = ?1 ORDER BY dia DESC').bind(c.id).all();
+  const mr = await env.DB.prepare('SELECT dados, atualizada FROM marcas WHERE conta_id = ?1').bind(c.id).first();
+  let marca = null; try { marca = mr ? JSON.parse(mr.dados) : null; } catch (e) { }
   return json({
     conta: { email: c.email, criadaEm: c.criada_em, termosAceitosEm: c.termos_em, versaoDosTermos: c.termos_versao, plano: planoDe(c), planoAte: c.plano_ate, periodo: c.periodo },
-    pecasRegistradas: pecas.results,
-    observacao: 'Textos, fotos e logos das peças ficam só no seu aparelho; o servidor guarda apenas o código de cada peça e a data, para a cota do plano.',
+    pecasRegistradas: (pecas.results || []).map(x => { let r = null; try { r = x.receita ? JSON.parse(x.receita) : null; } catch (e) { } return { codigo: x.codigo, dia: x.dia, edicoes: x.edicoes, salvaEm: x.quando, receita: r }; }),
+    marca, marcaAtualizada: mr ? mr.atualizada : null,
+    observacao: 'Guardamos a receita de cada peça (recado, formato, layout e cores) e a sua marca (com o logotipo) para elas aparecerem em qualquer aparelho. As fotos das peças ficam só no seu aparelho.',
   }, 200, { 'content-disposition': 'attachment; filename="meus-dados-criou.json"' });
 }
 
@@ -308,6 +379,8 @@ async function excluirConta(req, env, url) {
   }
   await env.DB.batch([
     env.DB.prepare('DELETE FROM pecas WHERE conta_id = ?1').bind(c.id),
+    env.DB.prepare('CREATE TABLE IF NOT EXISTS marcas (conta_id TEXT PRIMARY KEY, dados TEXT NOT NULL, atualizada TEXT NOT NULL)'),
+    env.DB.prepare('DELETE FROM marcas WHERE conta_id = ?1').bind(c.id),
     env.DB.prepare('DELETE FROM sessoes WHERE conta_id = ?1').bind(c.id),
     env.DB.prepare('DELETE FROM codigos WHERE email = ?1').bind(c.email),
     env.DB.prepare('DELETE FROM contas WHERE id = ?1').bind(c.id),
