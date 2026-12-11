@@ -8,7 +8,7 @@
    ============================================================ */
 
 const VERSAO_TERMOS = '2026-11-28';
-const LIMITE_DIA = 3;
+const LIMITE_DIA = 10;
 const EDICOES_LIVRES = 3;
 const SESSAO_DIAS = 30;
 const PREMIUM = new Set(['editorial', 'gradiente', 'foco', 'grade', 'colagem', 'corte', 'mosaico', 'revista', 'meiotom']);

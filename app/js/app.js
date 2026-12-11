@@ -16,10 +16,10 @@
      Quando o cadastro abrir, o plano passa a vir do servidor e a URL deixa de valer. */
   var MODO_TESTE = !CADASTRO_ABERTO;
   /* Versão de teste: enquanto o cadastro não existe, o download grátis fica liberado com as regras do plano
-     gratuito (marca d'água discreta, 3 peças por dia, premium bloqueado). Quando o cadastro abrir, ele vem do servidor. */
+     gratuito (marca d'água discreta, 10 peças por dia, premium bloqueado). Quando o cadastro abrir, ele vem do servidor. */
   var CADASTRADO = CADASTRO_ABERTO || MODO_TESTE;
   var PLANO = MODO_TESTE && Q0.get('plano') === 'essencial' ? 'essencial' : 'gratuito';
-  var LIMITE_DIA = 3, EDICOES_LIVRES = 3;
+  var LIMITE_DIA = 10, EDICOES_LIVRES = 3;
   var LIBERADO = CADASTRADO && PLANO === 'essencial';
 
   var M = window.CriouMarca, F = window.CriouFormatos, MO = window.CriouMotor, MD = window.CriouModelos;

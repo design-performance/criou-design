@@ -6,7 +6,7 @@ Não é um editor. Não tem tela de edição livre: só aparecem escolhas segura
 
 ![Criou](og-criou.png)
 
-> **No ar desde 11/12/2026** em crioudesign.com.br, grátis com limites (cadastro só com e-mail e código, 3 peças por dia, layouts básicos e elaborados, PNG com marca d'água). O Essencial aparece como "em breve" até o Asaas ficar pronto. A marca de exemplo é a JS® (Joander Santos). Padaria Aurora e Clínica Ventura são marcas fictícias, usadas para mostrar a troca de marca.
+> **No ar desde 11/12/2026** em crioudesign.com.br, grátis com limites (cadastro só com e-mail e código, 10 peças por dia, layouts básicos e elaborados, PNG com marca d'água). O Essencial aparece como "em breve" até o Asaas ficar pronto. A marca de exemplo é a JS® (Joander Santos). Padaria Aurora e Clínica Ventura são marcas fictícias, usadas para mostrar a troca de marca.
 
 ## O que está no ar
 

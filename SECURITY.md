@@ -15,7 +15,7 @@ Este arquivo descreve o que já protege o Criou hoje, o que só um servidor vai 
 | Isolamento das prévias | Prévias e vitrine rodam em iframe com `sandbox="allow-scripts"`, sem acesso à página nem aos dados guardados. | `app/js/app.js` (`quadro`), `js/vitrine.js` |
 | Cabeçalhos (Worker) | `nosniff`, `Referrer-Policy`, `Permissions-Policy`, `X-Frame-Options: DENY`, `frame-ancestors 'none'`, HSTS. | `_headers` |
 | Atalhos de teste | `?teste=1` e `?plano=essencial` só existem enquanto `CADASTRO_ABERTO = false`. Quando o cadastro abrir, deixam de valer. | `app/js/app.js` |
-| Regras do plano no aparelho | Limite de 3 peças por dia, layouts premium bloqueados e marca d'água no gratuito. Editar uma peça é livre até 3 vezes; depois conta como peça nova. | `app/js/app.js` |
+| Regras do plano no aparelho | Limite de 10 peças por dia, layouts premium bloqueados e marca d'água no gratuito. Editar uma peça é livre até 3 vezes; depois conta como peça nova. | `app/js/app.js` |
 
 ## O que só o servidor resolve
 
