@@ -47,7 +47,7 @@ Todas as páginas têm ícone da aba (`favicon-32.png`, `apple-touch-icon.png`) 
 
 ## Próximos passos (lançamento)
 
-1. Domínio `crioudesign.com.br` na Cloudflare e Email Sending ativo.
+1. ~~Domínio `crioudesign.com.br` na Cloudflare~~ (feito) e Email Sending ativo.
 2. Segredo `SEGREDO`, Turnstile e `CADASTRO_ABERTO=1`.
 3. Trocar o texto da faixa de pré-lançamento e os links do cartão de compartilhamento para o domínio.
 4. Assinatura Essencial no Asaas (depois do CNPJ).
