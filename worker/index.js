@@ -205,25 +205,26 @@ async function pedirCodigo(req, env) {
 }
 
 async function enviarCodigo(env, email, codigo) {
-  if (!env.EMAIL) falha('O envio de e-mail ainda não está configurado.', 503);
+  if (!env.EMAIL && !env.CORREIO) falha('O envio de e-mail ainda não está configurado.', 503);
   const de = env.REMETENTE || 'acesso@crioudesign.com.br';
-  try {
-    await env.EMAIL.send({
-      to: email,
-      from: { email: de, name: 'Criou' },
-      subject: `${codigo} é o seu código do Criou`,
-      text: `Seu código para entrar no Criou: ${codigo}\n\nEle vale por 10 minutos. Se não foi você que pediu, pode ignorar este e-mail.\n\nCriou · Você pediu, criou.`,
-      html: `<div style="font-family:Arial,Helvetica,sans-serif;max-width:420px;margin:0 auto;padding:24px;color:#111">
+  const assunto = `${codigo} é o seu código do Criou`;
+  const texto = `Seu código para entrar no Criou: ${codigo}\n\nEle vale por 10 minutos. Se não foi você que pediu, pode ignorar este e-mail.\n\nCriou · Você pediu, criou.`;
+  const html = `<div style="font-family:Arial,Helvetica,sans-serif;max-width:420px;margin:0 auto;padding:24px;color:#111">
 <p style="font-size:22px;font-weight:800;letter-spacing:.02em;margin:0 0 18px">CRI<span style="color:#ff2e88">OU</span></p>
 <p style="font-size:16px;margin:0 0 12px">Seu código para entrar no Criou:</p>
 <p style="font-size:34px;font-weight:800;letter-spacing:.18em;background:#d7ff3a;display:inline-block;padding:10px 16px;border-radius:10px;margin:0 0 16px">${codigo}</p>
 <p style="font-size:14px;color:#555;margin:0">Ele vale por 10 minutos. Se não foi você que pediu, pode ignorar este e-mail.</p>
-</div>`,
-    });
-  } catch (e) {
-    console.error('email', e && e.code, e && e.message);
-    falha('Não consegui enviar o e-mail agora. Tente de novo em alguns minutos.', 502);
+</div>`;
+  // 1º: correio interno (Brevo do Briefly). 2º: Email Sending da Cloudflare.
+  if (env.CORREIO) {
+    try { await env.CORREIO.enviar({ para: email, assunto, html, texto, nome: 'Criou' }); return; }
+    catch (e) { console.error('correio', e && e.message); }
   }
+  if (env.EMAIL) {
+    try { await env.EMAIL.send({ to: email, from: { email: de, name: 'Criou' }, subject: assunto, text: texto, html }); return; }
+    catch (e) { console.error('email', e && e.code, e && e.message); }
+  }
+  falha('Não consegui enviar o e-mail agora. Tente de novo em alguns minutos.', 502);
 }
 
 async function entrar(req, env, url) {

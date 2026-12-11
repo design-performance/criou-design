@@ -14,6 +14,11 @@
     { "binding": "DB", "database_name": "criou", "database_id": "6f5bc6a6-5dcc-45b5-8497-a6f4ff26ccea" }
   ],
   // Envio do código de acesso. O domínio precisa estar ativo no Email Service da Cloudflare.
+  // E-mail do código sai pelo Brevo do Briefly (correio interno, RPC). O Email Sending da Cloudflare
+  // no plano gratuito só entrega para endereços verificados; fica como reserva.
+  "services": [
+    { "binding": "CORREIO", "service": "restless-cherry-a5e5prabriefly-api", "entrypoint": "Correio" }
+  ],
   "send_email": [
     { "name": "EMAIL", "allowed_sender_addresses": ["acesso@crioudesign.com.br"] }
   ],
