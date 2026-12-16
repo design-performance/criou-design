@@ -32,9 +32,9 @@
   EXEMPLOS.cartilha = Object.assign({}, EXEMPLOS.documento, { titulo: 'Cartilha de boas-vindas' });
 
   var TIPOS = {
-    apresentacao: { nome: 'Apresentação', desc: 'Slides 16:9 a partir de um roteiro em texto. Sai em PowerPoint editável e PDF.' },
-    documento: { nome: 'Documento', desc: 'Política, manual ou guia em A4, A5 ou A3, com ficha no cabeçalho. Sai em Word e PDF.' },
-    cartilha: { nome: 'Cartilha', desc: 'Documento ilustrado: seções com ícone, frases em destaque e listas em cartões.' }
+    apresentacao: { nome: 'Apresentação', desc: 'Slides 16:9 a partir de um roteiro. Sai em PowerPoint editável e PDF.' },
+    documento: { nome: 'Documento', desc: 'Guia, manual ou política, com ficha no cabeçalho. Sai em Word e PDF.' },
+    cartilha: { nome: 'Cartilha', desc: 'O mesmo texto em versão ilustrada, com ícones e destaques.' }
   };
 
   var CHAVE = 'criou.docs.v1';
@@ -70,11 +70,11 @@
       h += '<div class="secao"><h2>Capa</h2>' + campo('titulo', 'Título da apresentação', 'text', { max: 90 }) + campo('subtitulo', 'Subtítulo', 'text', { max: 140, opcional: true }) +
         '<div class="linha2">' + campo('cabecalho', 'Área, projeto ou evento', 'text', { max: 60, opcional: true }) + campo('data', 'Data', 'date', { opcional: true }) + '</div></div>';
       h += '<div class="secao"><h2>Roteiro</h2>' + importar + campo('roteiro', 'Escreva os slides', 'area', { linhas: 18,
-        ajuda: '<b># Seção</b> abre uma divisória. <b>## Título</b> abre um slide. Embaixo: parágrafos, tópicos com "- " ou "1.", números como <b>18% | crescimento</b> e citações com <b>&gt;</b>. Texto sem marcação também funciona: linha curta sozinha vira título.' }) + '</div>';
+        ajuda: '<b># Seção</b> abre uma divisória e <b>## Título</b>, um slide. Embaixo: texto, tópicos com "- ", números como <b>18% | crescimento</b> ou citação com <b>&gt;</b>. Sem marcação também funciona: linha curta vira título.' }) + '</div>';
       h += '<div class="secao"><h2>Encerramento</h2><div class="linha2">' + campo('encerramento', 'Frase final', 'text', { max: 40, ph: 'Obrigado' }) + campo('contato', 'Contato', 'text', { max: 120, opcional: true }) + '</div></div>';
     } else {
       h += '<div class="secao"><h2>Documento</h2>' + campo('titulo', 'Título', 'text', { max: 120 }) + importar +
-        campo('texto', 'Texto', 'area', { linhas: 20, ajuda: 'Linha curta sozinha, sem ponto final, vira título de seção (pode começar com 1., 2.1…). Tópicos com "- ". Parágrafo que começa com <b>&gt;&gt;</b> vira caixa de destaque. "Importante:", "Atenção:" e "Dica:" viram aviso. Imagens entram com <b>[[imagem 1]]</b>.' }) +
+        campo('texto', 'Texto', 'area', { linhas: 20, ajuda: 'Linha curta sem ponto final vira título de seção. Tópicos com "- ". <b>&gt;&gt;</b> no começo do parágrafo vira destaque, e "Importante:" ou "Dica:" viram aviso. Imagem entra com <b>[[imagem 1]]</b>.' }) +
         '<div class="campo"><span class="rot">Imagens do documento <span class="opc">· opcional</span></span><div class="imgs-doc" id="imgs-doc"></div><label class="btn-mini" for="d-imgs">+ Enviar imagens</label><input id="d-imgs" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><p class="ajuda">Cada imagem ganha um número. Escreva [[imagem 1]] no texto onde ela deve entrar.</p></div></div>';
       h += '<div class="secao"><h2>Ficha</h2><div class="linha2">' + campo('donoProcesso', 'Área responsável', 'text', { max: 60 }) + campo('classificacao', 'Classificação', 'text', { max: 30, ph: 'Interno' }) + '</div>' +
         '<div class="linha3">' + campo('versao', 'Versão', 'text', { max: 10 }) + campo('dataAprovacao', 'Aprovado em', 'date') + campo('dataRevisao', 'Revisado em', 'date') + '</div></div>';
@@ -183,7 +183,7 @@
   function montarDownloads() {
     var cx = $('#baixar-doc'), lista = SAIDAS[est.tipo === 'apresentacao' ? 'apresentacao' : 'documento'];
     cx.innerHTML = lista.map(function (s) { return '<button type="button" class="btn-mini" data-baixar="' + s[0] + '">' + s[1] + ' ↓</button>'; }).join('') +
-      (gratis() ? '<p class="ajuda">Grátis, com um selo discreto "feito no Criou". Quer um sistema desse feito para a sua empresa, com os modelos dela? <a href="' + WA + '" target="_blank" rel="noopener">Fale comigo</a>.</p>' : '');
+      (gratis() ? '<p class="ajuda">Sai com um selo discreto "feito no Criou". Quer um sistema desse só da sua empresa? <a href="' + WA + '" target="_blank" rel="noopener">Fale comigo</a>.</p>' : '');
   }
   function nomeArquivo() {
     var t = (dados().titulo || TIPOS[est.tipo].nome) + '-' + (marca.nome || 'criou');
