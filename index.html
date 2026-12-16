@@ -127,6 +127,15 @@ header.nav{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff}
 .redes span.extra{background:transparent;color:var(--mute)}
 
 /* Exemplos */
+.faixa{overflow:hidden;margin:0 calc(-1 * clamp(20px,4vw,40px));padding:6px 0 10px;-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.faixa-trilho{display:flex;gap:var(--gap);width:max-content;animation:faixa 70s linear infinite}
+.faixa:hover .faixa-trilho,.faixa:focus-within .faixa-trilho{animation-play-state:paused}
+.faixa figure{margin:0;flex:none}
+.faixa .peca{height:clamp(260px,32vw,380px);width:auto;aspect-ratio:4/5;border-radius:12px;box-shadow:0 22px 44px -26px rgba(0,0,0,.5)}
+.faixa figcaption{display:flex;flex-direction:column;gap:2px;margin-top:10px;font-size:13.5px;max-width:260px}
+.faixa figcaption span{color:var(--mute)}
+@keyframes faixa{to{transform:translateX(calc(-50% - var(--gap) / 2))}}
+@media(prefers-reduced-motion:reduce){.faixa{overflow-x:auto}.faixa-trilho{animation:none}}
 .galeria{columns:3 300px;column-gap:var(--gap)}
 .galeria figure{break-inside:avoid;margin:0 0 var(--gap)}
 .galeria .peca{border-radius:12px;box-shadow:0 22px 44px -26px rgba(0,0,0,.5)}
@@ -335,7 +344,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <section class="band" id="como-funciona"><div class="wrap">
   <div class="intro">
     <h2>Você decide o que dizer. O Criou decide como apresentar.</h2>
-    <p class="lead mute">Quatro passos, nenhum sobre design.</p>
+    <p class="lead mute">Quatro passos, nenhum sobre design. Escreve uma vez e o mesmo recado sai em todos os formatos, com a mesma cara.</p>
   </div>
   <div class="demo">
     <ol class="passos" id="passos">
@@ -369,19 +378,6 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
       </div>
     </div>
   </div>
-</div></section>
-
-<section class="band soft"><div class="wrap">
-  <div class="intro">
-    <h2>Escreve uma vez, sai em todo lugar.</h2>
-    <p class="lead mute">O mesmo recado vira post, story, LinkedIn e banner, todos com a mesma cara. E o roteiro ou o texto do Word vira apresentação ou documento, em PowerPoint, Word e PDF.</p>
-  </div>
-  <div class="fmt">
-    <figure><canvas data-marca="ventura" data-fmt="post" data-ex2="fmt" role="img" aria-label="Post da Clínica Ventura: Check-up completo em uma manhã"></canvas><figcaption><b>Post</b><span class="mute">Feed do Instagram</span></figcaption></figure>
-    <figure><canvas data-marca="ventura" data-fmt="story" data-ex2="fmt" role="img" aria-label="Story da Clínica Ventura: Check-up completo em uma manhã"></canvas><figcaption><b>Story</b><span class="mute">Stories e status</span></figcaption></figure>
-    <figure><canvas data-marca="ventura" data-fmt="banner" data-ex2="fmt" role="img" aria-label="Banner da Clínica Ventura: Check-up completo em uma manhã"></canvas><figcaption><b>Banner</b><span class="mute">Topo do site</span></figcaption></figure>
-  </div>
-  <p class="cap" style="margin-top:18px">Clínica Ventura, marca fictícia.</p>
   <div class="redes" aria-label="Formatos disponíveis"><span>Instagram</span><span>LinkedIn</span><span>YouTube</span><span>Apresentações</span><span>Documentos</span><span class="extra">+ e-mail, telão, flyer, cartaz e outdoor</span></div>
 </div></section>
 
@@ -390,7 +386,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <h2>Feito para quem precisa comunicar, não desenhar.</h2>
     <p class="lead mute">Padaria, estúdio, loja, clínica. Dezenove layouts, cores prontas e mais de 240 ícones: a sua peça não fica igual à do vizinho.</p>
   </div>
-  <div class="galeria">
+  <div class="faixa" aria-label="Exemplos de peças"><div class="faixa-trilho">
     <figure><div class="peca" data-ex="e-aurora"></div><figcaption><b>Padaria Aurora</b><span>Foto de fundo · Post</span></figcaption></figure>
     <figure><div class="peca" data-ex="e-manchete"></div><figcaption><b>Verde Vivo</b><span>Manchete · Post</span></figcaption></figure>
     <figure><div class="peca" data-ex="e-meiotom"></div><figcaption><b>Brechó Ciclo</b><span>Meio-tom · Story · Premium</span></figcaption></figure>
@@ -399,7 +395,15 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
     <figure><div class="peca" data-ex="e-grade"></div><figcaption><b>Café Lume</b><span>Grade · Post quadrado · Premium</span></figcaption></figure>
     <figure><div class="peca" data-ex="e-bento"></div><figcaption><b>Pet Bento</b><span>Editorial · Post · Premium</span></figcaption></figure>
     <figure><div class="peca" data-ex="e-ciclo"></div><figcaption><b>Brechó Ciclo</b><span>Gradiente · LinkedIn · Premium</span></figcaption></figure>
-  </div>
+    <figure aria-hidden="true"><div class="peca" data-ex="e-aurora"></div><figcaption><b>Padaria Aurora</b><span>Foto de fundo · Post</span></figcaption></figure>
+    <figure aria-hidden="true"><div class="peca" data-ex="e-manchete"></div><figcaption><b>Verde Vivo</b><span>Manchete · Post</span></figcaption></figure>
+    <figure aria-hidden="true"><div class="peca" data-ex="e-meiotom"></div><figcaption><b>Brechó Ciclo</b><span>Meio-tom · Story · Premium</span></figcaption></figure>
+    <figure aria-hidden="true"><div class="peca" data-ex="e-foco"></div><figcaption><b>Studio Vento</b><span>Foco · Post · Premium</span></figcaption></figure>
+    <figure aria-hidden="true"><div class="peca" data-ex="e-lume"></div><figcaption><b>Café Lume</b><span>Foto de fundo · YouTube</span></figcaption></figure>
+    <figure aria-hidden="true"><div class="peca" data-ex="e-grade"></div><figcaption><b>Café Lume</b><span>Grade · Post quadrado · Premium</span></figcaption></figure>
+    <figure aria-hidden="true"><div class="peca" data-ex="e-bento"></div><figcaption><b>Pet Bento</b><span>Editorial · Post · Premium</span></figcaption></figure>
+    <figure aria-hidden="true"><div class="peca" data-ex="e-ciclo"></div><figcaption><b>Brechó Ciclo</b><span>Gradiente · LinkedIn · Premium</span></figcaption></figure>
+  </div></div>
   <p class="cap" style="margin-top:8px">Marcas fictícias.</p>
   <a class="btn cta" href="app/" style="margin-top:22px">Criar com a minha marca <span aria-hidden="true">→</span></a>
 </div></section>
