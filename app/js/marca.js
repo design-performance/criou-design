@@ -139,7 +139,9 @@
     revista: { nivel: 'Premium', nome: 'Revista', desenho: 'revista', par: 'condensada', foto: 'fundo', posicao: false, frase: 'Capa de revista: nome da marca no topo, manchete grande e chamadas nos cantos.' },
     meiotom: { nivel: 'Premium', nome: 'Meio-tom', desenho: 'meiotom', par: 'expressiva', foto: 'fundo', posicao: false, girar: true, giradoPadrao: true, frase: 'Recorte em retícula, como impressão antiga, e título na vertical.' }
   };
-  Object.keys(LAYOUTS).forEach(function (k) { LAYOUTS[k].premium = LAYOUTS[k].nivel === 'Premium'; if (LAYOUTS[k].posicao !== false) LAYOUTS[k].posicao = true; });
+  /* Premium fechados: aparecem na prévia, mas ainda não dá para salvar nem baixar (o servidor confere). */
+  var FECHADOS = ['revista', 'mosaico', 'colagem', 'meiotom'];
+  Object.keys(LAYOUTS).forEach(function (k) { LAYOUTS[k].fechado = FECHADOS.indexOf(k) >= 0; LAYOUTS[k].premium = LAYOUTS[k].nivel === 'Premium'; if (LAYOUTS[k].posicao !== false) LAYOUTS[k].posicao = true; });
   /* Nomes antigos (peças registradas antes) */
   var ANTIGOS = { simples: 'limpo', sofisticado: 'editorial', robusto: 'bloco' };
   function layout(id) { return LAYOUTS[id] ? id : (ANTIGOS[id] || 'limpo'); }

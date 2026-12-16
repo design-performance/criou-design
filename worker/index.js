@@ -11,7 +11,8 @@ const VERSAO_TERMOS = '2026-12-15';
 const LIMITE_DIA = 10;
 const EDICOES_LIVRES = 3;
 const SESSAO_DIAS = 30;
-const PREMIUM = new Set(['editorial', 'gradiente', 'foco', 'grade', 'colagem', 'corte', 'mosaico', 'revista', 'meiotom']);
+/* Premium ainda fechados (os mesmos de FECHADOS em app/js/marca.js). */
+const PREMIUM = new Set(['revista', 'mosaico', 'colagem', 'meiotom']);
 const PRECOS = {
   mensal: { valor: 29.9, ciclo: 'MONTHLY', dias: 31, nome: 'Criou Essencial · mensal' },
   anual: { valor: 299, ciclo: 'YEARLY', dias: 366, nome: 'Criou Essencial · anual' },
@@ -337,7 +338,7 @@ async function registrarPeca(req, env) {
   if (!/^[A-Z0-9-]{4,20}$/i.test(codigo)) falha('Código de peça inválido.');
   await limitar(env, 'peca:' + c.id, 120, 3600);
   const plano = planoDe(c);
-  /* Desde 15/12/2026 todos os layouts são livres na versão grátis; PREMIUM fica só como registro. */
+  if (plano === 'gratuito' && PREMIUM.has(layout)) falha('Esse layout premium ainda está fechado.', 402);
 
   const antiga = await env.DB.prepare('SELECT * FROM pecas WHERE conta_id = ?1 AND codigo = ?2').bind(c.id, codigo).first();
   const edicoes = antiga ? antiga.edicoes + 1 : 0;

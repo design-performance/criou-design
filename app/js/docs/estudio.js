@@ -13,7 +13,7 @@
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
   function adiar(fn, ms) { var t; return function () { clearTimeout(t); t = setTimeout(fn, ms); }; }
   function aviso(t) { var a = document.createElement('div'); a.className = 'toast'; a.setAttribute('role', 'status'); a.textContent = t; document.body.appendChild(a); setTimeout(function () { a.remove(); }, 3200); }
-  var WA = 'https://wa.me/5534999078347?text=' + encodeURIComponent('Oi, Joander! Vi o Criou e quero saber sobre a versão para a minha empresa.');
+  var WA = 'https://wa.me/5534999078347?text=' + encodeURIComponent('Oi, Joander! Vi o Criou e quero um sistema desse para a minha empresa.');
 
   /* ---------- Exemplos (aparecem na primeira vez, para a prévia não abrir vazia) ---------- */
   var HOJE = new Date().toISOString().slice(0, 10);
@@ -183,7 +183,7 @@
   function montarDownloads() {
     var cx = $('#baixar-doc'), lista = SAIDAS[est.tipo === 'apresentacao' ? 'apresentacao' : 'documento'];
     cx.innerHTML = lista.map(function (s) { return '<button type="button" class="btn-mini" data-baixar="' + s[0] + '">' + s[1] + ' ↓</button>'; }).join('') +
-      (gratis() ? '<p class="ajuda">Grátis, com um selo discreto "feito no Criou". Quer com a identidade completa da sua empresa e sem selo? <a href="' + WA + '" target="_blank" rel="noopener">Fale comigo</a>.</p>' : '');
+      (gratis() ? '<p class="ajuda">Grátis, com um selo discreto "feito no Criou". Quer um sistema desse feito para a sua empresa, com os modelos dela? <a href="' + WA + '" target="_blank" rel="noopener">Fale comigo</a>.</p>' : '');
   }
   function nomeArquivo() {
     var t = (dados().titulo || TIPOS[est.tipo].nome) + '-' + (marca.nome || 'criou');

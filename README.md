@@ -6,7 +6,7 @@ Não é um editor. Não tem tela de edição livre: só aparecem escolhas segura
 
 ![Criou](og-criou.png)
 
-> **No ar desde 11/12/2026** em crioudesign.com.br. **Desde 15/12/2026 é tudo grátis** (cadastro só com e-mail e código, 10 peças por dia, todos os layouts e formatos, marca d'água ou selo discreto "feito no Criou"). Não há assinatura: o que se vende é a **implantação para empresas** (o Criou com o design system e a identidade da empresa, por proposta e contrato próprios). O código da assinatura Essencial (Asaas) continua no Worker, desligado; o plano `essencial` no banco passa a marcar contas de empresas implantadas (sem marca d'água).
+> **No ar desde 11/12/2026** em crioudesign.com.br. **Desde 15/12/2026 é tudo grátis** (cadastro só com e-mail e código, 10 peças por dia, todos os formatos e quase todos os layouts, marca d'água ou selo discreto "feito no Criou"). Alguns premium seguem fechados (`FECHADOS` em `app/js/marca.js` e `PREMIUM` no Worker). Não há assinatura: o que se vende é o **serviço** de construir e implantar um sistema desse dentro de empresas, com o design system delas (proposta e contrato próprios, fora do site). O código da assinatura Essencial (Asaas) continua no Worker, desligado.
 
 ## O que está no ar
 

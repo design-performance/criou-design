@@ -147,8 +147,8 @@
     var planoTxt = ess
       ? '<b>Empresa</b>' + (c.planoAte ? ' · até ' + data(c.planoAte) : '')
       : '<b>Gratuito</b> · ' + c.usoHoje + ' de ' + c.limite + ' peças hoje';
-    var assinar = ess ? '' : '<div class="conta-bloco"><h3>Criou para a sua empresa</h3><p>Seu design system e a sua identidade visual dentro do Criou: fontes e elementos próprios, layouts exclusivos, sem marca d’água e com acesso para a equipe.</p>' +
-      '<a class="btn" href="https://wa.me/5534999078347?text=Oi%2C%20Joander!%20Vi%20o%20Criou%20e%20quero%20saber%20sobre%20a%20vers%C3%A3o%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Falar comigo no WhatsApp</a></div>';
+    var assinar = ess ? '' : '<div class="conta-bloco"><h3>Um sistema desse para a sua empresa</h3><p>Eu construo e implanto um gerador de peças, apresentações e documentos só da sua empresa, com o design system e o manual da marca, dentro da rotina da equipe. Serviço sob proposta.</p>' +
+      '<a class="btn" href="https://wa.me/5534999078347?text=Oi%2C%20Joander!%20Vi%20o%20Criou%20e%20quero%20um%20sistema%20desse%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Falar comigo no WhatsApp</a></div>';
     var d = abrir(
       '<h2 id="conta-tit">Minha <em>conta</em></h2>' +
       '<p class="conta-lede">' + esc(c.email) + '</p>' +
