@@ -13,6 +13,10 @@ button,input,select,textarea{font:inherit;color:inherit}
 .wm{font-family:Anton,Impact,sans-serif;font-size:26px;letter-spacing:.01em;color:#fff;text-decoration:none;display:inline-flex;align-items:center;line-height:1}
 .wm span{background:var(--acc);color:var(--ink);border-radius:999px;padding:2px 7px 1px;margin-left:2px}
 .topo nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.topo nav a.nav-link{color:#fff;font-weight:600;font-size:15px;padding:9px 14px;border-radius:999px;min-height:44px;display:inline-flex;align-items:center;text-decoration:none}
+.nl-curto{display:none}@media(max-width:640px){.nl-longo{display:none}.nl-curto{display:inline}}
+.topo nav a.nav-link[aria-current=page]{background:var(--acc);color:var(--ink)}
+.topo nav a.nav-link:hover:not([aria-current=page]){background:rgba(255,255,255,.14)}
 .topo nav button{background:transparent;border:0;color:#fff;font-weight:600;font-size:15px;padding:9px 14px;border-radius:999px;cursor:pointer;min-height:44px}
 .topo nav button[aria-current=page]{background:var(--acc);color:var(--ink)}
 .topo nav button:hover:not([aria-current=page]){background:rgba(255,255,255,.14)}
@@ -146,7 +150,7 @@ details.porque-caixa summary{cursor:pointer;font-weight:800;margin-top:14px;min-
   .topo{gap:8px;padding:10px 12px}
   .wm{font-size:22px}
   .topo nav{flex-wrap:nowrap;gap:0}
-  .topo nav button{font-size:13.5px;padding:8px 9px}
+  .topo nav button,.topo nav a.nav-link{font-size:13.5px;padding:8px 9px}
   main{padding-top:20px}
 }
 

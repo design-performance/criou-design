@@ -26,6 +26,10 @@
     { id: 'banner-site', nome: 'Banner largo', rede: 'Site e e-mail', extra: true, largura: 1500, altura: 500, margem: 56, campos: CAMPOS_PECA, exportar: P4 },
     { id: 'topo-email', nome: 'Topo de e-mail', rede: 'Site e e-mail', extra: true, largura: 800, altura: 300, margem: 36, campos: ['assunto', 'titulo', 'apoio', 'imagem', 'data', 'hora'], exportar: ['png', 'jpg'] },
     { id: 'email', nome: 'E-mail marketing', rede: 'Site e e-mail', extra: true, largura: 600, email: true, campos: ['assunto', 'titulo', 'apoio', 'texto', 'imagem', 'data', 'hora', 'local', 'chamada', 'link'], exportar: ['html', 'png', 'pdf'] },
+    { id: 'tela-16x9', nome: 'Telão, TV e tela', rede: 'Telas', extra: true, largura: 1920, altura: 1080, margem: 96, campos: CAMPOS_PECA, exportar: P4, nota: 'Para TV da recepção, telão de evento e tela de apresentação.' },
+    { id: 'wallpaper', nome: 'Papel de parede do computador', rede: 'Telas', extra: true, largura: 1920, altura: 1080, margem: 96, campos: ['assunto', 'titulo', 'apoio', 'imagem', 'data', 'hora'], exportar: ['jpg', 'png'], nota: 'Prefira layouts com o texto de um lado só: o outro fica livre para os ícones da área de trabalho.' },
+    { id: 'banner-app', nome: 'Banner de aplicativo', rede: 'Telas', extra: true, largura: 1440, altura: 720, margem: 64, campos: ['assunto', 'titulo', 'apoio', 'imagem', 'chamada'], exportar: ['png', 'jpg'] },
+    { id: 'flyer-a5', nome: 'Flyer A5', rede: 'Impressos', extra: true, largura: 874, altura: 1240, margem: 61, dpi: 150, impresso: true, campos: CAMPOS_PECA, exportar: ['pdf', 'png', 'pptx'], nota: 'A5 (148 × 210 mm) em 150 dpi.' },
     { id: 'cartaz-a4', nome: 'Cartaz A4', rede: 'Impressos', extra: true, largura: 1240, altura: 1754, margem: 100, dpi: 150, impresso: true, campos: CAMPOS_PECA, exportar: ['pdf', 'png', 'pptx'], nota: 'A4 em 150 dpi.' },
     { id: 'outdoor', nome: 'Outdoor 9 × 3 m', rede: 'Impressos', extra: true, largura: 3000, altura: 1000, margem: 110, campos: ['assunto', 'titulo', 'apoio', 'imagem', 'chamada'], exportar: ['pdf', 'png', 'jpg'], nota: 'Proporção 3:1. Confirme com a gráfica a resolução e a sangria.' }
   ];

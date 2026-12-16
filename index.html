@@ -139,7 +139,9 @@ header.nav{position:sticky;top:0;z-index:20;background:var(--blue);color:#fff}
 .why div{background:#1C1C1C;border:1px solid #333;border-radius:18px 18px 18px 4px;padding:16px 18px}
 .why b{color:var(--acc)}
 
-/* Planos */
+/* Grátis e empresas */
+.plans.dois{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);max-width:1080px}
+.plan .note a{text-decoration:underline}
 .periodo{display:inline-flex;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px;margin:0 0 clamp(28px,3vw,40px)}
 .periodo button{border:0;background:transparent;font:700 15px Inter,sans-serif;padding:10px 20px;border-radius:999px;cursor:pointer;min-height:44px;color:var(--ink)}
 .periodo button[aria-pressed=true]{background:var(--ink);color:#fff}
@@ -288,7 +290,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
 <div class="pre" id="pre"><span><b>Abriu:</b> crie de graça, <span class="so-largo">só com o seu e-mail, </span>sem cartão. <a href="app/" style="color:inherit;font-weight:700">Cria aí →</a></span><button type="button" class="pre-x" id="pre-x" aria-label="Fechar aviso">×</button></div>
 <header class="nav"><div class="wrap">
   <a class="logo" href="#topo" aria-label="Criou, início"><span class="wm">cri<b>ou</b></span></a>
-  <nav aria-label="Principal"><a href="#como-funciona">Como funciona</a><a href="#exemplos">Exemplos</a><a href="#planos">Planos</a><a href="#duvidas">Dúvidas</a></nav>
+  <nav aria-label="Principal"><a href="#como-funciona">Como funciona</a><a href="#exemplos">Exemplos</a><a href="#empresas">Para empresas</a><a href="#duvidas">Dúvidas</a></nav>
   <a class="btn cta sm" href="app/">Cria aí <span aria-hidden="true">→</span></a>
 </div></header>
 
@@ -341,7 +343,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
       <li data-p="0"><b>Escolha o formato</b><span>Instagram, YouTube, LinkedIn ou a campanha completa.</span></li>
       <li data-p="1"><b>Conte o recado</b><span>Título, frase de apoio, data e chamada. Só o que você quer dizer.</span></li>
       <li data-p="2"><b>Escolha o layout e a cor</b><span>A prévia muda na hora. Do básico ao premium.</span></li>
-      <li data-p="3"><b>Salve e baixe</b><span>PNG grátis com marca d'água discreta; JPG, PDF e PowerPoint no Essencial.</span></li>
+      <li data-p="3"><b>Salve e baixe</b><span>PNG, JPG, PDF ou PowerPoint, grátis, com uma marca d'água discreta.</span></li>
     </ol>
     <div class="estudio" aria-hidden="true">
       <div class="est-barra"><i></i><i></i><i></i><span>criou · estúdio</span></div>
@@ -434,27 +436,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   </div>
 </div></section>
 
-<section class="band soft" id="planos"><div class="wrap">
+<section class="band soft" id="empresas"><div class="wrap">
   <div class="intro">
-    <h2>Comece gratuitamente. Continue quando precisar.</h2>
-    <p class="lead mute">Experimente a plataforma, conheça o resultado e escolha o plano que acompanha sua rotina de comunicação.</p>
+    <h2>Grátis para testar. Sob medida para a sua empresa.</h2>
+    <p class="lead mute">Use o Criou à vontade e veja o resultado. Se a sua empresa quer um Criou só dela, com o seu design system e a sua identidade visual, eu implanto para você.</p>
   </div>
-  <div class="periodo" role="group" aria-label="Período de cobrança do plano Essencial"><button type="button" data-p="mensal" aria-pressed="true">Mensal</button><button type="button" data-p="anual" aria-pressed="false">Anual <small>2 meses de economia</small></button></div>
-  <div class="plans">
-    <div class="plan"><h3>Gratuito</h3><p class="mute">Conheça a experiência e crie sua primeira campanha.</p><div class="price">R$ 0</div><p class="eco"></p>
-      <ul><li>Cadastro gratuito, necessário para baixar.</li><li>Uma marca.</li><li>Até 10 peças por dia.</li><li>Layouts básicos e elaborados.</li><li>Download em PNG com uma marca d'água discreta.</li></ul>
+  <div class="plans dois">
+    <div class="plan"><h3>Grátis</h3><p class="mute">Para conhecer e criar as suas peças.</p>
+      <ul><li>Cadastro só com o e-mail, sem senha e sem cartão.</li><li>Uma marca.</li><li>Até 10 peças por dia.</li><li>Todos os layouts, incluindo os premium.</li><li>Posts, apresentações, documentos, e-mails e impressos.</li><li>PNG, JPG, PDF e PowerPoint, com uma marca d'água discreta.</li></ul>
       <a class="btn cta" href="app/">Cria aí <span aria-hidden="true">→</span></a>
-      <p class="note">Uma conta por pessoa e por empresa, conforme as regras de utilização. Para entrar, basta o e-mail: mandamos um código de 6 números, sem senha e sem cartão.</p></div>
-    <div class="plan hi"><span class="tag">Para quem publica sempre</span><h3>Essencial</h3><p>Para quem precisa produzir peças continuamente.</p>
-      <div class="price" id="preco">R$ 29,90<small>/mês</small></div><p class="eco" id="eco">Cancele quando quiser, pelo painel.</p>
-      <ul><li>Uma marca cadastrada.</li><li>Todos os formatos: Instagram, YouTube, LinkedIn, site, e-mail e impressos.</li><li>Todos os layouts, incluindo os premium: Editorial, Gradiente, Foco, Grade, Meio-tom, Colagem, Corte, Mosaico e Revista.</li><li>Download sem marca d'água em PNG, JPG, PDF e PowerPoint editável.</li><li>Sem limite de quantidade no uso normal, sujeito à política de uso razoável.</li><li>Cancelamento pelo próprio painel.</li></ul>
-      <button class="btn acc" disabled>Em breve</button></div>
-    <div class="plan"><h3>Consultoria e implementação</h3><p class="mute">Sua empresa tem um manual de identidade visual e precisa transformar as regras em um sistema de produção?</p><div class="price" style="font-size:clamp(34px,3vw,42px)">Sob proposta</div><p class="eco"></p>
-      <ul><li>Diagnóstico da identidade e análise do manual.</li><li>Estruturação das regras visuais.</li><li>Configuração de cores, tipografia e elementos gráficos.</li><li>Formatos específicos da empresa.</li><li>Testes, validação e orientação de uso.</li></ul>
-      <a class="btn ghost" href="https://joandersantos.com.br" rel="noopener">Solicitar uma implementação</a>
-      <p class="note">Inclui os itens conforme o escopo contratado. O serviço possui proposta comercial, prazo, escopo e contrato próprios.</p></div>
+      <p class="note">Uma conta por pessoa e por empresa, conforme os <a href="termos/">Termos de uso</a>.</p></div>
+    <div class="plan hi"><span class="tag">Para empresas</span><h3>O Criou da sua empresa</h3><p>Sua equipe cria as peças do dia a dia sem sair da marca. As regras são suas; o Criou só deixa fazer o que está no manual.</p>
+      <ul><li>Seu design system e o manual de identidade visual viram regras do sistema.</li><li>Suas cores, fontes próprias, logotipos, ícones e elementos gráficos.</li><li>Layouts exclusivos, desenhados para a sua marca.</li><li>Os formatos que a sua empresa usa: redes, site, e-mail, impressos e comunicação interna.</li><li>Sem marca d'água, em PNG, JPG, PDF e PowerPoint editável.</li><li>Acesso para a equipe, testes, validação e treinamento.</li></ul>
+      <a class="btn acc" href="https://wa.me/5534999078347?text=Oi%2C%20Joander!%20Vi%20o%20Criou%20e%20quero%20saber%20sobre%20a%20vers%C3%A3o%20para%20a%20minha%20empresa." rel="noopener" target="_blank">Falar comigo no WhatsApp <span aria-hidden="true">→</span></a>
+      <p class="note" style="color:#DCE2FF">Ou escreva para <a href="mailto:criou.design.br@gmail.com" style="color:#fff">criou.design.br@gmail.com</a>. Cada implantação tem proposta, escopo, prazo e contrato próprios.</p></div>
   </div>
-  <p class="cap" style="margin-top:22px">Valores previstos para o lançamento. As condições completas serão apresentadas antes da contratação.</p>
 </div></section>
 
 <section class="band faq" id="duvidas"><div class="wrap faq-grid">
@@ -466,7 +462,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-bet
   <h2>Sua próxima peça pode ser muito mais simples.</h2>
   <p class="lead mute" style="margin:0 auto 30px">Você já sabe o que precisa comunicar. Experimente uma maneira diferente de transformar suas ideias em peças visuais.</p>
   <a class="btn cta" href="app/">Criar minha primeira campanha <span aria-hidden="true">→</span></a>
-  <p style="color:#DCE2FF;margin-top:16px;font-size:14px">Experimente sem cadastro. Conheça o resultado antes de escolher seu plano.</p>
+  <p style="color:#DCE2FF;margin-top:16px;font-size:14px">Grátis para testar. Quer um Criou com a identidade da sua empresa? <a href="#empresas" style="color:#fff;font-weight:700">Fale comigo</a>.</p>
 </div></section>
 </main>
 

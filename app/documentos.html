@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://challenges.cloudflare.com 'sha256-9AM6paihtnwQApjrUzBjeLBjvSbLAgLLjI2O3hOPSOw=' 'sha256-s23buhfeut+uKqqvTFqFNQcUpxh/GzFtl3Mhp2h1ZnA=' 'sha256-TF0Ofcf785E8pbqVo6MElmOOBSaFL+HIUWW2ZjVgm14='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https://images.unsplash.com; connect-src 'self' https://fonts.googleapis.com https://fonts.gstatic.com https://images.unsplash.com data: blob:; frame-src 'self' blob: data: https://challenges.cloudflare.com; worker-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Apresentações e documentos · Criou</title>
+<!--seo-->
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#1F3DFF">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Criou">
+<meta property="og:url" content="https://crioudesign.com.br/app/documentos.html">
+<meta property="og:title" content="Apresentações e documentos · Criou">
+<meta property="og:description" content="Posts, stories, miniaturas e campanhas com a cara da sua marca. Escreva o recado, escolha o layout e o Criou entrega a peça pronta, sem editor.">
+<meta property="og:image" content="https://crioudesign.com.br/og-criou.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Criou: você manda o recado, a gente faz o design.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://crioudesign.com.br/og-criou.png">
+<!--/seo-->
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="app.css">
+<style>
+.tipos{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 6px}
+.tipo{border:2px solid var(--ink);background:#fff;border-radius:14px;padding:10px 16px;min-height:48px;font:700 15px Inter,sans-serif;cursor:pointer}
+.tipo[aria-pressed=true]{background:var(--ink);color:#fff;box-shadow:3px 3px 0 var(--acc)}
+.linha3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+@media(max-width:560px){.linha3{grid-template-columns:1fr}}
+.campo textarea{width:100%;font:15px/1.55 Inter,sans-serif;resize:vertical}
+.importar{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.importar .rot{width:100%}.importar .ajuda{width:100%;margin:0}
+.imgs-doc{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.imgs-doc figure{position:relative;margin:0;width:92px}.imgs-doc img{width:92px;height:64px;object-fit:cover;border-radius:8px;display:block}
+.imgs-doc figcaption{font-size:11px;color:var(--suave);margin-top:2px}.imgs-doc button{position:absolute;top:2px;right:2px;min-height:0;padding:0 7px}
+.quadro-doc{position:relative;overflow:hidden;margin:0 auto;border-radius:10px;background:#dcdcd8}
+.quadro-doc iframe{border:0;transform-origin:0 0;position:absolute;left:0;top:0;background:#dcdcd8}
+#palco{position:relative;max-height:78vh;overflow:auto;border-radius:12px}
+#palco .quadro-doc+.quadro-doc{position:absolute;left:0;top:0;right:0}
+.chips-doc{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}.chip-info{font-size:12.5px;font-weight:700;background:var(--fundo);border-radius:999px;padding:5px 10px}
+#baixar-doc{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}#baixar-doc .ajuda{width:100%;margin:4px 0 0}
+.empresa-cta{background:var(--ink);color:#fff;border-radius:var(--r);padding:18px 20px;margin-top:16px}.empresa-cta h3{color:#fff;margin:0 0 6px;font-size:19px}.empresa-cta p{margin:0 0 12px;color:#e7e7ee;font-size:14.5px;line-height:1.5}
+</style>
+</head>
+<body>
+<a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <a class="wm" href="../" aria-label="Criou, voltar para a página inicial">CRI<span>OU</span></a>
+  <nav aria-label="Estúdio">
+    <a class="nav-link" href="./#criar">Criar</a>
+    <a class="nav-link" href="documentos.html" aria-current="page"><span class="nl-longo">Apresentações e documentos</span><span class="nl-curto">Documentos</span></a>
+    <a class="nav-link" href="./#pecas">Minhas peças</a>
+    <a class="nav-link" href="./#marca">Marca</a>
+  </nav>
+  <button type="button" class="conta-btn" id="conta-btn" hidden>Entrar</button>
+</header>
+
+<main id="conteudo">
+  <section class="vista" aria-labelledby="t-docs">
+    <div class="cab">
+      <div>
+        <h1 id="t-docs">Apresentações e <em>documentos</em></h1>
+        <p class="lede">Escreva ou importe o texto. O Criou monta os slides ou as páginas com a sua marca, sem mudar nenhuma palavra.</p>
+      </div>
+    </div>
+    <div class="grade3">
+      <div class="zona zona-info">
+        <p class="zona-rot">Informações <span>o que você quer dizer</span></p>
+        <div class="cartao">
+          <div class="secao">
+            <h2>O que vamos criar?</h2>
+            <div class="tipos" id="tipos" role="group" aria-label="Tipo"></div>
+            <p class="ajuda" id="tipo-desc"></p>
+            <p class="ajuda"><button type="button" class="link" id="usar-exemplo">Ver um exemplo</button> · <button type="button" class="link" id="limpar-doc">Começar do zero</button></p>
+          </div>
+          <form id="form-doc" novalidate></form>
+        </div>
+      </div>
+      <div class="zona zona-criacao">
+        <p class="zona-rot">Criação <span>atualiza enquanto você escreve</span></p>
+        <div class="previa-col" aria-label="Prévia">
+          <div id="palco" class="palco"></div>
+          <div class="chips-doc" id="chips-doc"></div>
+          <h2 style="font-size:20px;margin:14px 0 0">Baixar</h2>
+          <div id="baixar-doc"></div>
+          <details class="porque-caixa"><summary>Por que ficou assim?</summary><ul class="porque" id="porque"></ul></details>
+        </div>
+      </div>
+      <div class="zona zona-opcoes">
+        <p class="zona-rot">Opções <span>como apresentar</span></p>
+        <div class="cartao opcoes"><div id="opcoes-doc"></div>
+          <p class="ajuda">Cores, fontes e logotipo vêm da sua marca. <a href="./#marca">Ajustar a marca</a></p>
+        </div>
+        <div class="empresa-cta">
+          <h3>Quer isso dentro da sua empresa?</h3>
+          <p>Eu implanto o Criou com o seu design system: manual da marca, fontes próprias, modelos exclusivos de apresentação e documento, e acesso para a equipe toda.</p>
+          <a class="btn" id="empresa-link" href="#" target="_blank" rel="noopener">Falar comigo no WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="js/marca.js"></script>
+<script src="js/conta.js"></script>
+<script src="js/docs/motor-doc.js"></script>
+<script src="js/docs/icones-doc.js"></script>
+<script src="js/docs/marca-doc.js"></script>
+<script src="js/docs/apresentacao.js"></script>
+<script src="js/docs/documento.js"></script>
+<script src="js/docs/exportar-doc.js"></script>
+<script src="js/docs/importar.js"></script>
+<script src="js/docs/estudio.js"></script>
+</body>
+</html>

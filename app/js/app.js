@@ -8,7 +8,7 @@
   'use strict';
 
   /* Planos. Gratuito: precisa de cadastro para baixar, até LIMITE_DIA peças por dia, PNG com marca d'água
-     discreta e só layouts básicos e elaborados. Essencial: tudo, sem marca d'água.
+     discreta, todos os layouts e formatos. Empresa (plano 'essencial' no servidor): sem marca d'água.
      Enquanto o cadastro não abre, ninguém baixa (?teste=1 simula o cadastro feito, para conferência). */
   var Q0 = new URLSearchParams(location.search);
   var CADASTRO_ABERTO = false;
@@ -358,7 +358,7 @@
     }).join('') + '</div>';
     var html = '<p class="pub-pergunta">Onde você vai publicar? <span>Marque um ou mais.</span></p>' + atalhos +
       ordem.filter(function (g) { return g !== '_extra'; }).map(function (g) { return '<div class="pub-grupo"><span>' + g + '</span><div class="pub-lista">' + grupos[g].map(card).join('') + '</div></div>'; }).join('') +
-      '<details class="mais"' + (aberto || grupos._extra.some(function (f) { return sel.indexOf(f.id) >= 0; }) ? ' open' : '') + '><summary>Mais formatos <span class="opc">· banner, e-mail, cartaz, outdoor</span></summary><div class="pub-lista">' + grupos._extra.map(card).join('') + '</div></details>' +
+      '<details class="mais"' + (aberto || grupos._extra.some(function (f) { return sel.indexOf(f.id) >= 0; }) ? ' open' : '') + '><summary>Mais formatos <span class="opc">· banner, e-mail, telão, papel de parede, flyer, cartaz, outdoor</span></summary><div class="pub-lista">' + grupos._extra.map(card).join('') + '</div></details>' +
       '<p class="pub-resumo" aria-live="polite"><b>' + (sel.length === 1 ? '1 peça' : sel.length + ' peças') + '</b>: ' + sel.map(function (x) { var f = F.porId(x); return f.nome + (f.rede === 'LinkedIn' ? ' (LinkedIn)' : ''); }).join(' · ') + '</p>';
     $('#formatos').innerHTML = html;
   }
@@ -508,11 +508,11 @@
     var caixa = $('#layouts'), fo = formatoDasMinis();
     if (!caixa.children.length) {
       /* Grade única e compacta, com filtro: quem é leigo vê tudo de uma vez e separa o que é grátis. */
-      var nomeNivel = function (n) { return n === 'Premium' ? 'Premium' : 'Grátis'; };
+      var nomeNivel = function (n) { return n === 'Premium' ? 'Premium' : 'Essenciais'; };
       caixa.innerHTML = '<div class="lay-filtro chips" role="group" aria-label="Filtrar layouts">' +
-        ['Todos', 'Grátis', 'Premium'].map(function (f, i) { return '<button type="button" class="chip" data-filtro="' + f + '" aria-pressed="' + (i === 0) + '">' + f + '</button>'; }).join('') + '</div><p class="lay-frase" id="lay-frase" aria-live="polite"></p>' +
+        ['Todos', 'Essenciais', 'Premium'].map(function (f, i) { return '<button type="button" class="chip" data-filtro="' + f + '" aria-pressed="' + (i === 0) + '">' + f + '</button>'; }).join('') + '</div><p class="lay-frase" id="lay-frase" aria-live="polite"></p>' +
         '<div class="lay-grade">' + Object.keys(M.LAYOUTS).sort(function (a, b) { var o = { 'Básico': 0, 'Elaborado': 1, 'Premium': 2 }; return o[M.LAYOUTS[a].nivel] - o[M.LAYOUTS[b].nivel]; }).map(function (k) {
-          var L = M.LAYOUTS[k], trava = L.premium && PLANO === 'gratuito';
+          var L = M.LAYOUTS[k], trava = false;
           return '<button type="button" class="lay" role="radio" data-l="' + k + '" data-nivel="' + nomeNivel(L.nivel) + '" aria-checked="false" title="' + esc(L.frase || L.nome) + '" aria-label="Layout ' + L.nome + ', ' + (L.premium ? 'premium' : 'grátis') + (trava ? ', disponível no plano Essencial' : '') + '">' +
             (L.premium ? '<span class="cadeado' + (trava ? '' : ' livre') + '" aria-hidden="true">' + (trava ? '<svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>' : '★') + '</span>' : '') +
             '<div class="mini"></div><b>' + L.nome + '</b></button>';
@@ -539,7 +539,7 @@
   var mudouMinis = adiar(desenharLayouts, 450);
   function fraseLayout() {
     var L = M.LAYOUTS[M.layout(est.layout)], f = $('#lay-frase'); if (!f) return;
-    f.innerHTML = '<b>' + esc(L.nome) + ':</b> ' + esc(L.frase || '') + (L.premium && PLANO === 'gratuito' ? ' <span class="opc">Premium: dá para ver a prévia; salvar e baixar é no plano Essencial.</span>' : '');
+    f.innerHTML = '<b>' + esc(L.nome) + ':</b> ' + esc(L.frase || '') + '';
   }
 
   function desenharPares() {
@@ -698,7 +698,7 @@
       if (c && mostrarErros) { c.classList.add('tem-erro'); if (c.closest('details')) c.closest('details').open = true; }
     });
     v.avisos.forEach(function (a) { html += '<div class="msg aviso">' + esc(a.texto) + '</div>'; });
-    if (bloqueadoPremium()) html = '<div class="msg premium"><b>Layout premium, disponível no plano Essencial.</b> Veja a prévia à vontade.</div>' + html;
+    
     $('#msgs').innerHTML = html;
     $('#pendencia').textContent = v.ok ? '' : (MO.limpar(est.dados.titulo) ? 'Resolva o que está em vermelho para baixar.' : 'Escreva o recado para baixar.');
     return v;
@@ -720,14 +720,14 @@
   function hoje() { return new Date().toISOString().slice(0, 10); }
   function usoHoje() { if (C && C.estado.conta) return C.estado.conta.usoHoje || 0; try { var u = JSON.parse(localStorage.getItem('criou.uso') || '{}'); return u.dia === hoje() ? u.n : 0; } catch (e) { return 0; } }
   function contarUso() { try { localStorage.setItem('criou.uso', JSON.stringify({ dia: hoje(), n: usoHoje() + 1 })); } catch (e) { } }
-  function bloqueadoPremium() { return PLANO === 'gratuito' && M.LAYOUTS[M.layout(est.layout)].premium; }
+  function bloqueadoPremium() { return false; } /* Tudo liberado na versão grátis desde 15/12/2026. */
   function infoPlano() {
     var i = $('#plano-info'); if (!i) return;
     i.textContent = !CADASTRADO ? 'Criar é livre. Para baixar, entre com seu e-mail: a conta é grátis e não tem senha.'
-      : PLANO === 'gratuito' ? 'Grátis: ' + usoHoje() + ' de ' + LIMITE_DIA + ' peças hoje, em PNG com marca d’água discreta. Layouts premium no Essencial.' : 'Plano Essencial: sem limite no uso normal.';
+      : PLANO === 'gratuito' ? 'Grátis: ' + usoHoje() + ' de ' + LIMITE_DIA + ' peças hoje, todos os layouts e formatos, com uma marca d’água discreta.' : 'Versão para empresas: sem limite e sem marca d’água.';
   }
-  function msgLimite() { $('#msgs').insertAdjacentHTML('afterbegin', '<div class="msg premium"><b>Limite de hoje.</b> O plano gratuito cria até ' + LIMITE_DIA + ' peças por dia. Amanhã libera de novo, ou conheça o Essencial, sem limite no uso normal.</div>'); }
-  function msgPremium() { $('#msgs').insertAdjacentHTML('afterbegin', '<div class="msg premium"><b>Layout premium.</b> Ele faz parte do plano Essencial. Você pode ver a prévia à vontade; para registrar no gratuito, escolha um layout básico ou elaborado.</div>'); $('#layouts').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+  function msgLimite() { $('#msgs').insertAdjacentHTML('afterbegin', '<div class="msg premium"><b>Limite de hoje.</b> O plano gratuito cria até ' + LIMITE_DIA + ' peças por dia. Amanhã libera de novo. Sua empresa precisa de mais? <a href="https://wa.me/5534999078347?text=Oi%2C%20Joander!%20Vi%20o%20Criou%20e%20quero%20saber%20sobre%20a%20vers%C3%A3o%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Fale comigo sobre a versão para empresas</a>.</div>'); }
+  function msgPremium() { $('#msgs').insertAdjacentHTML('afterbegin', '<div class="msg premium"><b>Esse layout não pôde ser salvo agora.</b> Tente de novo em instantes.</div>'); $('#layouts').scrollIntoView({ behavior: 'smooth', block: 'center' }); }
   function registrar(e) {
     if (e && e.preventDefault) e.preventDefault();
     var v = mensagens(true);
@@ -793,11 +793,11 @@
       return;
     }
     var lista = fo.kit ? fo.kit.map(F.porId) : [fo];
-    if (!LIBERADO) caixa.insertAdjacentHTML('beforeend', '<p class="ajuda">Plano gratuito: PNG com uma marca d\'água discreta. Sem marca e em JPG, PDF e PowerPoint no Essencial.</p>');
+    if (!LIBERADO) caixa.insertAdjacentHTML('beforeend', '<p class="ajuda">Grátis em todos os formatos, com uma marca d\'água discreta. Quer o Criou com a identidade da sua empresa e sem marca d\'água? <a href="https://wa.me/5534999078347?text=Oi%2C%20Joander!%20Vi%20o%20Criou%20e%20quero%20saber%20sobre%20a%20vers%C3%A3o%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Fale comigo</a>.</p>');
     lista.forEach(function (f) {
       var linha = el('div', { class: 'exportar', role: 'group', 'aria-label': 'Baixar ' + f.nome });
       linha.insertAdjacentHTML('beforeend', '<span class="rot" style="width:100%;margin:6px 0 0">' + f.nome + (f.rede && fo.kit && f.rede !== 'Instagram' ? ' · ' + f.rede : '') + '</span>');
-      (LIBERADO ? f.exportar : ['png']).forEach(function (t) {
+      f.exportar.forEach(function (t) {
         var b = el('button', { type: 'button', class: 'btn-mini' }, t.toUpperCase() + ' ↓');
         b.addEventListener('click', function () { baixar(f, t, codigo, b); });
         linha.appendChild(b);
@@ -812,7 +812,7 @@
       var m = marcaDa(est.layout, est.par, est.cor);
       window.CriouFontesAtivas = [m.fontes.titulo, m.fontes.texto];
       var r = await dadosPara(fo, est.layout, m);
-      var html = MD.html(fo, r.d, m, r.dec, { previa: !LIBERADO });
+      var html = MD.html(fo, r.d, m, r.dec, { previa: !LIBERADO && tipo !== 'html' });
       var nome = nomeArquivo(fo, codigo, m);
       var info = { largura: fo.largura, escala: fo.email ? 2 : 1, dpi: fo.dpi, codigo: codigo, fonte: m.fontes.texto, empresa: m.nome, autor: m.nome };
       if (tipo === 'html') await X.arquivo(new Blob([html], { type: 'text/html' }), nome + '.html');

@@ -7,7 +7,7 @@
    Configuração: veja worker/LEIA-ME.md
    ============================================================ */
 
-const VERSAO_TERMOS = '2026-11-28';
+const VERSAO_TERMOS = '2026-12-15';
 const LIMITE_DIA = 10;
 const EDICOES_LIVRES = 3;
 const SESSAO_DIAS = 30;
@@ -337,7 +337,7 @@ async function registrarPeca(req, env) {
   if (!/^[A-Z0-9-]{4,20}$/i.test(codigo)) falha('Código de peça inválido.');
   await limitar(env, 'peca:' + c.id, 120, 3600);
   const plano = planoDe(c);
-  if (plano === 'gratuito' && PREMIUM.has(layout)) falha('Esse layout é do plano Essencial.', 402);
+  /* Desde 15/12/2026 todos os layouts são livres na versão grátis; PREMIUM fica só como registro. */
 
   const antiga = await env.DB.prepare('SELECT * FROM pecas WHERE conta_id = ?1 AND codigo = ?2').bind(c.id, codigo).first();
   const edicoes = antiga ? antiga.edicoes + 1 : 0;
@@ -413,7 +413,7 @@ function cpfValido(v) {
 
 async function assinar(req, env) {
   const c = await exigirConta(req, env);
-  if (!env.ASAAS_API_KEY) falha('A assinatura do Essencial abre em breve.', 503);
+  if (!env.ASAAS_API_KEY) falha('O Criou não tem assinatura paga. Para a versão da sua empresa, fale com criou.design.br@gmail.com.', 503);
   const b = await corpo(req);
   const preco = PRECOS[b.periodo] || PRECOS.mensal;
   const periodo = PRECOS[b.periodo] ? b.periodo : 'mensal';

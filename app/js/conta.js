@@ -145,22 +145,14 @@
     var c = estado.conta; if (!c) return entrar();
     var ess = c.plano === 'essencial';
     var planoTxt = ess
-      ? '<b>Essencial</b>' + (c.planoAte ? ' · pago até ' + data(c.planoAte) : '') + (c.assinaturaAtiva ? '' : ' · assinatura cancelada')
+      ? '<b>Empresa</b>' + (c.planoAte ? ' · até ' + data(c.planoAte) : '')
       : '<b>Gratuito</b> · ' + c.usoHoje + ' de ' + c.limite + ' peças hoje';
-    var assinar = '';
-    if (!ess && estado.pagamento) {
-      assinar = '<div class="conta-bloco"><h3>Plano Essencial</h3><p>Todos os layouts, sem marca d’água, em PNG, JPG, PDF e PowerPoint, sem limite no uso normal.</p>' +
-        '<div class="conta-periodo" role="radiogroup" aria-label="Período">' +
-        '<label><input type="radio" name="conta-per" value="mensal" checked> Mensal · ' + reais(estado.precos.mensal) + '</label>' +
-        '<label><input type="radio" name="conta-per" value="anual"> Anual · ' + reais(estado.precos.anual) + '</label></div>' +
-        '<button class="btn" type="button" data-assinar>Assinar o Essencial</button></div>';
-    } else if (!ess) {
-      assinar = '<div class="conta-bloco"><h3>Plano Essencial</h3><p>A assinatura abre em breve. Você será avisado por e-mail.</p></div>';
-    }
+    var assinar = ess ? '' : '<div class="conta-bloco"><h3>Criou para a sua empresa</h3><p>Seu design system e a sua identidade visual dentro do Criou: fontes e elementos próprios, layouts exclusivos, sem marca d’água e com acesso para a equipe.</p>' +
+      '<a class="btn" href="https://wa.me/5534999078347?text=Oi%2C%20Joander!%20Vi%20o%20Criou%20e%20quero%20saber%20sobre%20a%20vers%C3%A3o%20para%20a%20minha%20empresa." target="_blank" rel="noopener">Falar comigo no WhatsApp</a></div>';
     var d = abrir(
       '<h2 id="conta-tit">Minha <em>conta</em></h2>' +
       '<p class="conta-lede">' + esc(c.email) + '</p>' +
-      '<p class="conta-plano">Plano: ' + planoTxt + '</p>' +
+      '<p class="conta-plano">Versão: ' + planoTxt + '</p>' +
       assinar +
       '<p class="conta-erro" role="alert" hidden></p>' +
       '<div class="conta-acoes">' +
