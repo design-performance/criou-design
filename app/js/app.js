@@ -733,9 +733,11 @@
     var v = mensagens(true);
     if (!v.ok) { if (window.matchMedia('(max-width:760px)').matches) aba('info'); var p = $('#form-peca .tem-erro input, #form-peca .tem-erro textarea, #form-peca .tem-erro .fmt-campo'); if (p) setTimeout(function () { p.focus(); }, 300); return; }
     if (bloqueadoPremium()) { msgPremium(); return; }
+    if (window.CriouMedir) CriouMedir('salvar');
     var S = C ? C.estado : {};
     /* Cadastro aberto e sem conta: pede para entrar e continua daqui depois. */
     if (S.api && S.cadastroAberto && !S.conta) {
+      if (window.CriouMedir) CriouMedir('pediu-cadastro');
       C.entrar('Para salvar e baixar, entre ou crie sua conta grátis. É só o e-mail, sem senha.').then(function (ok) { if (ok) registrar(); });
       return;
     }
@@ -765,6 +767,7 @@
     return { formato: fo.id, estilo: est.layout, par: est.par, cor: est.cor, corDest: est.corDest || '', dados: est.dados, comFoto: !!est.imagem };
   }
   function concluir(codigo, edicoes) {
+    if (window.CriouMedir) CriouMedir('peca');
     var fo = formatoAtual(), lista = lerPecas();
     infoPlano();
     var reg = { codigo: codigo, edicoes: edicoes, formato: fo.id, estilo: est.layout, par: est.par, cor: est.cor, corDest: est.corDest || '', dados: est.dados, quando: new Date().toISOString(), comFoto: !!est.imagem };
@@ -818,6 +821,7 @@
       if (tipo === 'html') await X.arquivo(new Blob([html], { type: 'text/html' }), nome + '.html');
       else await X[tipo](html, nome, info);
       aviso('Download pronto');
+      if (window.CriouMedir) CriouMedir('baixou');
     } catch (e) { aviso('Não consegui gerar o arquivo. Tente de novo.'); if (window.console) console.error(e); }
     botao.disabled = false; botao.textContent = rotulo;
   }

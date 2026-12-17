@@ -13,7 +13,8 @@ CREATE TABLE IF NOT EXISTS contas (
   plano_ate     TEXT,                     -- até quando o Essencial está pago
   asaas_cliente    TEXT,
   asaas_assinatura TEXT,
-  periodo       TEXT                      -- mensal | anual
+  periodo       TEXT,                     -- mensal | anual
+  origem        TEXT                      -- de onde veio (utm_source/ref), ou 'direto'
 );
 CREATE INDEX IF NOT EXISTS contas_assinatura ON contas(asaas_assinatura);
 CREATE INDEX IF NOT EXISTS contas_cliente ON contas(asaas_cliente);
@@ -64,4 +65,13 @@ CREATE TABLE IF NOT EXISTS limites (
 CREATE TABLE IF NOT EXISTS eventos (
   id        TEXT PRIMARY KEY,
   recebido  TEXT NOT NULL
+);
+
+-- Medição anônima do uso (sem e-mail nem IP): quantas vezes cada evento aconteceu por dia e origem.
+CREATE TABLE IF NOT EXISTS uso (
+  dia    TEXT NOT NULL,
+  evento TEXT NOT NULL,   -- site | app | docs | salvar | pediu-cadastro | peca | baixou | docs-baixou
+  origem TEXT NOT NULL,   -- utm_source/ref da URL, ou 'direto'
+  n      INTEGER NOT NULL DEFAULT 0,
+  PRIMARY KEY (dia, evento, origem)
 );

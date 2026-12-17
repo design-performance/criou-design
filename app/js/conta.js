@@ -132,7 +132,7 @@
       var b = d.querySelector('button[type=submit]');
       if (campo.value.length !== 6) { erro(d, 'Digite os 6 números.'); return; }
       erro(d, ''); ocupado(b, true, 'Entrando…');
-      api('POST', '/api/entrar', { email: email, codigo: campo.value, aceite: aceite }).then(function (res) {
+      api('POST', '/api/entrar', { email: email, codigo: campo.value, aceite: aceite, origem: window.CriouOrigem ? window.CriouOrigem() : '' }).then(function (res) {
         ocupado(b, false);
         if (res.ok) { estado.conta = res.conta; avisar(); d._aoFechar = null; fechar(); resolver(true); return; }
         erro(d, res.erro || 'Não deu certo. Tente de novo.'); campo.select();

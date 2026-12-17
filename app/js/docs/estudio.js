@@ -207,6 +207,7 @@
         var blob = await D.documento.docx(r.plano, r.dados, r.marca, {});
         await X.arquivo(blob, nome + '.docx');
       } else await X[tipo](r.html, nome, info);
+      if (window.CriouMedir) CriouMedir('docs-baixou');
       aviso(tipo === 'pptx' ? 'PowerPoint pronto: os textos continuam editáveis.' : 'Download pronto.');
     } catch (e) { if (window.console) console.error(e); aviso('Não consegui gerar o arquivo. Tente de novo.'); }
     botao.disabled = false; botao.textContent = rot;

@@ -150,6 +150,7 @@ async function rotear(req, env, url) {
   if (p === '/api/codigo' && m === 'POST') return pedirCodigo(req, env);
   if (p === '/api/entrar' && m === 'POST') return entrar(req, env, url);
   if (p === '/api/sair' && m === 'POST') return sair(req, env, url);
+  if (p === '/api/evento' && m === 'POST') return registrarEvento(req, env);
   if (p === '/api/peca' && m === 'POST') return registrarPeca(req, env);
   if (p === '/api/pecas' && m === 'GET') return listarPecas(req, env);
   if (p === '/api/peca/apagar' && m === 'POST') return apagarReceita(req, env);
@@ -161,6 +162,19 @@ async function rotear(req, env, url) {
   if (p === '/api/cancelar' && m === 'POST') return cancelar(req, env);
   if (p === '/api/asaas' && m === 'POST') return avisoAsaas(req, env);
   return json({ erro: 'Não encontrado.' }, 404);
+}
+
+/* Medição anônima: só contagem por dia, evento e origem (sem e-mail, sem IP guardado). */
+const EVENTOS = new Set(['site', 'app', 'docs', 'salvar', 'pediu-cadastro', 'peca', 'baixou', 'docs-baixou']);
+function origemLimpa(v) { return String(v || '').toLowerCase().replace(/[^a-z0-9_-]/g, '').slice(0, 24) || 'direto'; }
+async function registrarEvento(req, env) {
+  const b = await corpo(req);
+  const ev = String(b.evento || '');
+  if (!EVENTOS.has(ev)) return json({ ok: false }, 400);
+  await limitar(env, 'ev:' + ip(req), 120, 3600);
+  await env.DB.prepare('INSERT INTO uso (dia, evento, origem, n) VALUES (?1, ?2, ?3, 1) ON CONFLICT(dia, evento, origem) DO UPDATE SET n = n + 1')
+    .bind(iso().slice(0, 10), ev, origemLimpa(b.origem)).run();
+  return json({ ok: true });
 }
 
 async function eu(req, env) {
@@ -253,8 +267,8 @@ async function entrar(req, env, url) {
   if (!c) {
     if (!b.aceite) falha('Para criar a conta, aceite os Termos de uso e a Política de privacidade.');
     const id = crypto.randomUUID();
-    await env.DB.prepare('INSERT INTO contas (id, email, criada_em, termos_em, termos_versao) VALUES (?1, ?2, ?3, ?3, ?4)')
-      .bind(id, email, iso(), VERSAO_TERMOS).run();
+    await env.DB.prepare('INSERT INTO contas (id, email, criada_em, termos_em, termos_versao, origem) VALUES (?1, ?2, ?3, ?3, ?4, ?5)')
+      .bind(id, email, iso(), VERSAO_TERMOS, origemLimpa(b.origem)).run();
     c = await env.DB.prepare('SELECT * FROM contas WHERE id = ?1').bind(id).first();
   }
   const token = aleatorio(32);
