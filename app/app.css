@@ -433,3 +433,7 @@ details.mais>summary{display:block}
 .btn.perigo{background:var(--erro);border-color:var(--erro);color:#fff;box-shadow:none;animation:none;width:100%}
 .btn.perigo::after{display:none}
 .conta-ts:empty{display:none}
+
+.rodape-legal{max-width:1320px;margin:-48px auto 0;padding:0 clamp(14px,3vw,32px) 40px;display:flex;flex-wrap:wrap;gap:6px 10px;font-size:13px;color:var(--suave)}
+.rodape-legal a{color:inherit}
+.rodape-legal a:hover{color:var(--blue)}
